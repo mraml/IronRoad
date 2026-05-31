@@ -13,6 +13,20 @@ export const BANNED_PROSE_FRAGMENTS: readonly string[] = [
 export const GROUNDING_TOKEN =
   /\{place\b|\{placeName\b|\{approach\b|\{weather\b|\{timeOfDay\b|\{light\b|\{crowd\b|\{temp\b/i;
 
+/** Wave 32 mechanical suffix — banned in Wave 33. */
+export const MECHANICAL_GROUNDING_SUFFIX = /\{weather\} — \{light\} at \{place\}\.\s*$/;
+
+const GROUNDING_TOKEN_KINDS = [
+  "place",
+  "placeName",
+  "approach",
+  "weather",
+  "timeOfDay",
+  "light",
+  "crowd",
+  "temp",
+] as const;
+
 const POOL_GROUNDING_KINDS: readonly EventKind[] = [
   "travel",
   "supply",
@@ -28,6 +42,35 @@ const POOL_GROUNDING_KINDS: readonly EventKind[] = [
 
 const SKIP_GROUNDING_KINDS = new Set<EventKind>(["rest", "briefing", "debrief"]);
 
+const TRAVEL_OPENERS = [
+  "{approach} {weather} — {light} on {place}.",
+  "At {place} in the {timeOfDay}, {weather} — {light}.",
+  "{approach} The trace through {place} runs under {weather}; {light}.",
+] as const;
+
+const SUPPLY_OPENERS = [
+  "{approach} At {place}, {weather} — {light}, and {crowd}.",
+  "At {place} in the {timeOfDay}, {weather} hangs over the halt — {light}.",
+  "{approach} Supply stop at {place}; {weather}, {temp}.",
+] as const;
+
+const COMBAT_OPENERS = [
+  "{approach} Contact geometry at {place} — {weather}, {light}.",
+  "At {place} in the {timeOfDay}, {weather} — {light} on the lane.",
+  "{approach} {light} on {place}; {weather} and brass in the same breath.",
+] as const;
+
+const PEOPLE_OPENERS = [
+  "{approach} At {place}, {crowd} — {light} in the {timeOfDay}.",
+  "{approach} {weather} — {light} at {place}; the crew feels watched.",
+  "At {place}, {weather}; {light} and {crowd}.",
+] as const;
+
+const DEFAULT_OPENERS = [
+  "{approach} {weather} — {light} at {place}.",
+  "At {place} in the {timeOfDay}, {weather} — {light}.",
+] as const;
+
 export function situationParagraph(narrative: string): string {
   return narrative.split("\n\n")[0]?.trim() ?? "";
 }
@@ -36,13 +79,99 @@ export function hasGroundingToken(text: string): boolean {
   return GROUNDING_TOKEN.test(text);
 }
 
-export function ensureGroundingInSituation(situation: string): string {
-  const trimmed = situation.trim();
-  if (!trimmed) {
-    return "{approach} {weather} — {light}, and {crowd} at {place}.";
+export function isMechanicalGroundingSuffix(situation: string): boolean {
+  return MECHANICAL_GROUNDING_SUFFIX.test(situation.trim());
+}
+
+export function stripMechanicalGroundingSuffix(situation: string): string {
+  return situation.replace(MECHANICAL_GROUNDING_SUFFIX, "").trim();
+}
+
+export function countDistinctGroundingTokens(text: string): number {
+  const kinds = new Set<string>();
+  for (const kind of GROUNDING_TOKEN_KINDS) {
+    if (text.includes(`{${kind}}`)) kinds.add(kind);
   }
-  if (hasGroundingToken(trimmed)) return trimmed;
-  return `${trimmed} {weather} — {light} at {place}.`;
+  return kinds.size;
+}
+
+export function hasApproachToken(text: string): boolean {
+  return /\{approach\b/.test(text);
+}
+
+export function hasNaturalGrounding(situation: string): boolean {
+  const cleaned = stripMechanicalGroundingSuffix(situation.trim());
+  if (hasApproachToken(cleaned)) return true;
+  return countDistinctGroundingTokens(cleaned) >= 2;
+}
+
+function stableIndex(key: string, mod: number): number {
+  let h = 0;
+  for (let i = 0; i < key.length; i++) {
+    h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return mod > 0 ? h % mod : 0;
+}
+
+function openersForKind(kind: EventKind): readonly string[] {
+  switch (kind) {
+    case "travel":
+      return TRAVEL_OPENERS;
+    case "supply":
+      return SUPPLY_OPENERS;
+    case "tank_combat":
+    case "infantry_combat":
+    case "defensive_stand":
+    case "offensive_assault":
+    case "elite_encounter":
+    case "historical_anchor":
+      return COMBAT_OPENERS;
+    case "human_moment":
+    case "npc_conversation":
+      return PEOPLE_OPENERS;
+    default:
+      return DEFAULT_OPENERS;
+  }
+}
+
+function pickOpener(catalogId: string, kind: EventKind): string {
+  const pool = openersForKind(kind);
+  return pool[stableIndex(catalogId, pool.length)]!;
+}
+
+function lowercaseLead(sentence: string): string {
+  const trimmed = sentence.trim();
+  if (!trimmed) return trimmed;
+  return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
+}
+
+/** Weave grounding tokens into Situation ¶1 without trailing mechanical suffix (Wave 33). */
+export function weaveSituationParagraph(
+  situation: string,
+  catalogId: string,
+  kind: EventKind,
+): string {
+  const body = stripMechanicalGroundingSuffix(situation.trim());
+  if (hasNaturalGrounding(body)) return body;
+
+  const opener = pickOpener(catalogId, kind);
+  if (!body) return opener;
+
+  if (hasGroundingToken(body) && hasApproachToken(body)) return body;
+
+  return `${opener} ${lowercaseLead(body)}`.trim();
+}
+
+export function weaveStarNarrative(narrative: string, catalogId: string, kind: EventKind): string {
+  const parts = narrative
+    .split("\n\n")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length === 0) {
+    return weaveSituationParagraph("", catalogId, kind);
+  }
+  parts[0] = weaveSituationParagraph(parts[0]!, catalogId, kind);
+  return parts.join("\n\n");
 }
 
 export function findBannedFragments(text: string): string[] {
@@ -64,23 +193,67 @@ export function validateGroundingSituation(ev: RuntimeEvent): string | null {
   return `${ev.id}: Situation lacks grounding token ({place}, {weather}, {timeOfDay}, etc.)`;
 }
 
+export function validateNaturalGrounding(ev: RuntimeEvent): string | null {
+  if (ev.proseExempt) return null;
+  if (SKIP_GROUNDING_KINDS.has(ev.kind)) return null;
+  if (!POOL_GROUNDING_KINDS.includes(ev.kind)) {
+    if (!ev.id.startsWith("social_") && !ev.id.startsWith("foot_")) return null;
+  }
+
+  const situation = situationParagraph(ev.narrative);
+  if (isMechanicalGroundingSuffix(situation)) {
+    return `${ev.id}: Situation uses mechanical grounding suffix`;
+  }
+  if (!hasNaturalGrounding(situation)) {
+    return `${ev.id}: Situation lacks natural grounding ({approach} or 2+ tokens)`;
+  }
+  return null;
+}
+
 export function validateEventGroundingProse(ev: RuntimeEvent): string[] {
   const errors: string[] = [];
   const prose = [ev.narrative, ev.atmosphere ?? "", ev.stakesNote ?? ""].join("\n");
   errors.push(...validateBannedFragments(prose, ev.id));
-  const groundingErr = validateGroundingSituation(ev);
-  if (groundingErr) errors.push(groundingErr);
+  const naturalErr = validateNaturalGrounding(ev);
+  if (naturalErr) errors.push(naturalErr);
   return errors;
 }
 
+export function inventoryPoolGroundingIssues(
+  catalog: Record<string, RuntimeEvent>,
+  poolIds: readonly string[],
+): string[] {
+  const issues: string[] = [];
+  for (const id of poolIds) {
+    const ev = catalog[id];
+    if (!ev) continue;
+    const naturalErr = validateNaturalGrounding(ev);
+    if (naturalErr) issues.push(naturalErr);
+  }
+  return issues;
+}
+
+/** Apply natural grounding weave to pool events still missing tokens after STAR patches. */
 export function patchCatalogGrounding(catalog: Record<string, RuntimeEvent>): void {
   for (const id of Object.keys(catalog)) {
     const ev = catalog[id];
-    if (!ev) continue;
-    if (validateGroundingSituation(ev) === null) continue;
+    if (!ev || ev.proseExempt || SKIP_GROUNDING_KINDS.has(ev.kind)) continue;
+    if (!POOL_GROUNDING_KINDS.includes(ev.kind)) {
+      if (!id.startsWith("social_") && !id.startsWith("foot_")) continue;
+    }
+    if (validateNaturalGrounding(ev) === null) continue;
 
-    const parts = ev.narrative.split("\n\n");
-    parts[0] = ensureGroundingInSituation(parts[0] ?? "");
-    catalog[id] = { ...ev, narrative: parts.filter(Boolean).join("\n\n") };
+    const woven = weaveStarNarrative(ev.narrative, id, ev.kind);
+    if (woven === ev.narrative) continue;
+    catalog[id] = { ...ev, narrative: woven };
   }
+}
+
+/** @deprecated Use weaveSituationParagraph */
+export function ensureGroundingInSituation(
+  situation: string,
+  catalogId = "unknown",
+  kind: EventKind = "travel",
+): string {
+  return weaveSituationParagraph(situation, catalogId, kind);
 }

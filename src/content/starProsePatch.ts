@@ -1,6 +1,6 @@
 import type { EventKind, RuntimeEvent } from "../engine/types";
 import { countWords } from "./starProseLint";
-import { ensureGroundingInSituation } from "./groundingProse";
+import { weaveSituationParagraph } from "./groundingProse";
 
 const MIN_ATMOSPHERE_CHARS = 40;
 
@@ -157,20 +157,19 @@ const TASK_PRESSURE =
 const MIN_SITUATION_WORDS = 12;
 const MIN_TASK_WORDS = 8;
 
-function padSituationParagraph(situation: string, atmosphere: string): string {
+function padSituationParagraph(
+  situation: string,
+  atmosphere: string,
+  catalogId: string,
+  kind: RuntimeEvent["kind"],
+): string {
   const trimmed = situation.trim();
   if (countWords(trimmed) >= MIN_SITUATION_WORDS) {
-    return ensureGroundingInSituation(trimmed);
+    return weaveSituationParagraph(trimmed, catalogId, kind);
   }
 
   const withAtmosphere = `${atmosphere.trim()} ${trimmed}`.trim();
-  if (countWords(withAtmosphere) >= MIN_SITUATION_WORDS) {
-    return ensureGroundingInSituation(withAtmosphere);
-  }
-
-  return ensureGroundingInSituation(
-    `${withAtmosphere} {approach} {weather} — {light}, and {crowd} at {place}.`,
-  );
+  return weaveSituationParagraph(withAtmosphere, catalogId, kind);
 }
 
 function finalizeStarNarrative(
@@ -184,7 +183,7 @@ function finalizeStarNarrative(
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const situation = padSituationParagraph(parts[0] ?? "", atmosphere);
+  const situation = padSituationParagraph(parts[0] ?? "", atmosphere, catalogId, ev.kind);
   let task = parts[1] ?? "";
 
   if (

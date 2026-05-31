@@ -758,6 +758,14 @@ Iron Road is **text-forward**. Prose is authored in **STAR** order (Situation �
 
 **Situation weaving:** Pool STAR ¶1 should reference `{approach}` or `{place}` plus `{weather}` / `{light}` / `{timeOfDay}` — not repeat the full weather block every beat after area entry.
 
+**Situation ¶1 weaving rules (Wave 33):**
+
+| Do                                                                                                 | Don't                                                          |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Open with `{approach}` or a scene beat anchored on `{place}`                                       | Append `{weather} — {light} at {place}.` as a trailing clause  |
+| Use 1–2 grounding tokens per beat; lighter `{timeOfDay}` callbacks on later events in the same day | Repeat the full weather block every encounter after area entry |
+| Keep Task ¶2 on `{objective}` / stakes pressure                                                    | Move objective into Situation as `Objective:` boilerplate      |
+
 **Banned filler:** No generic padding such as _"The column holds while the road decides"_, _"The crew waits on what you do next"_, or _"the road asks for the real commitment"_ — use scene-specific pressure with grounding tokens instead.
 
 **NPC briefing rule (Wave 27):** Mission bookends and interactive `briefing_*` events read as **one officer briefing the crew** — not stacked metadata.
@@ -781,8 +789,8 @@ Iron Road is **text-forward**. Prose is authored in **STAR** order (Situation �
 | Mission brief slides                              | Compliant (Wave 22)                                                    |
 | Area entry pools                                  | Compliant (Wave 22)                                                    |
 | human/NPC/social/foot                             | Compliant (Wave 23)                                                    |
-| Travel/supply pool                                | Compliant (Wave 24)                                                    |
-| Combat/anchors pool                               | Compliant (Wave 25)                                                    |
+| Travel/supply pool                                | Authored grounding (Wave 33)                                           |
+| Combat/anchors pool                               | Authored grounding (Wave 33)                                           |
 | Auto encounter depth                              | Compliant (Wave 28)                                                    |
 | Area entry NPC voice (optional)                   | Deferred — same `{briefer}` doctrine as bookends; not blocking release |
 

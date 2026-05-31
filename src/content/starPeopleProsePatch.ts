@@ -1,6 +1,6 @@
 import type { EventKind, RuntimeEvent } from "../engine/types";
 import { countWords } from "./starProseLint";
-import { ensureGroundingInSituation } from "./groundingProse";
+import { weaveSituationParagraph } from "./groundingProse";
 
 const MIN_ATMOSPHERE_CHARS = 40;
 
@@ -23,125 +23,125 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   gen_human_watch: {
     atmosphere: "Someone on first watch has not slept — eyes open, body already gone.",
     narrative:
-      "The loader sits on the fender with a blanket and bad coffee. He is watching the tree line like it owes him money.\n\nFirst watch is trust with a rifle nearby. Speak or let him keep the silence — the crew reads both.",
+      "{approach} At {place}, the loader sits on the fender with a blanket and bad coffee. He is watching the tree line like it owes him money. — {weather}, {light}.\n\nFirst watch is trust with a rifle nearby. Speak or let him keep the silence — the crew reads both.",
   },
   gen_injury_scar: {
     atmosphere: "Fresh bandage bulk under a jacket sleeve — new geometry on an old arm.",
     narrative:
-      "The asst driver flexes his hand and winces without meaning to. Everyone pretends not to notice. Everyone notices.\n\nScars become stories or secrets. How you handle this one sets the tone in the hull.",
+      "{approach} At {place}, the asst driver flexes his hand and winces without meaning to. Everyone pretends not to notice. Everyone notices. — {weather}, {light}.\n\nScars become stories or secrets. How you handle this one sets the tone in the hull.",
   },
   npc_local_kids: {
     atmosphere: "Small hands wave from a doorway — too eager to be afraid yet.",
     narrative:
-      "Two kids peek around a shattered gate. One waves. The other holds bread like a treasure.\n\nCivilians on the trace are never neutral. What the crew does here follows you to the next grid.",
+      "{approach} At {place}, two kids peek around a shattered gate. One waves. The other holds bread like a treasure. — {weather}, {light}.\n\nCivilians on the trace are never neutral. What the crew does here follows you to the next grid.",
   },
   npc_officer_orders: {
     atmosphere: "Staff tabs on a collar that has not seen the front this week.",
     narrative:
-      "A lieutenant with a map case flags you down. His boots are cleaner than the road deserves.\n\nOrders from a clean uniform still bind. Answer sharp or push back — the crew is listening.",
+      "{approach} At {place}, a lieutenant with a map case flags you down. His boots are cleaner than the road deserves. — {weather}, {light}.\n\nOrders from a clean uniform still bind. Answer sharp or push back — the crew is listening.",
   },
   npc_replacement_depot: {
     atmosphere: "New faces in old helmets — men who smell like train stations.",
     narrative:
-      "The depot is mud, paperwork, and boys trying to look older than their last meal.\n\nReplacements watch how veterans talk. One word from {cmd} tells them what kind of crew they joined.",
+      "{approach} At {place}, the depot is mud, paperwork, and boys trying to look older than their last meal. — {weather}, {light}.\n\nReplacements watch how veterans talk. One word from {cmd} tells them what kind of crew they joined.",
   },
   npc_other_crew: {
     atmosphere: "Another Sherman idling — paint scraped to bare metal on the cheek.",
     narrative:
-      "The other tank commander does not get out. He speaks through the hatch like distance is armor.\n\nCrews trade rumors, ammo, and silence. What you share here stays between treads.",
+      "{approach} At {place}, the other tank commander does not get out. He speaks through the hatch like distance is armor. — {weather}, {light}.\n\nCrews trade rumors, ammo, and silence. What you share here stays between treads.",
   },
   npc_medic_check: {
     atmosphere: "Antiseptic on a man who has run out of clean.",
     narrative:
-      "Medic Pvt. Torres has his kit open on your fender. He is not asking permission — just waiting for someone to lie about how they feel.\n\nHealth checks are morale checks with bandages. Let him work or wave him off.",
+      "{approach} At {place}, medic Pvt. Torres has his kit open on your fender. He is not asking permission — just waiting for someone to lie about how they feel. — {weather}, {light}.\n\nHealth checks are morale checks with bandages. Let him work or wave him off.",
   },
   npc_war_correspondent: {
     atmosphere: "Press patch sewn crooked — notebook out before the engine cools.",
     narrative:
-      "Mr. Klein wants a quote and a photo. He smiles like your answer is already written.\n\nReporters turn minutes into myth. Choose what the crew can live with in print.",
+      "{approach} At {place}, mr. Klein wants a quote and a photo. He smiles like your answer is already written. — {weather}, {light}.\n\nReporters turn minutes into myth. Choose what the crew can live with in print.",
   },
   npc_prisoner_moment: {
     atmosphere: "Empty hands held high — breath fogging in short white bursts.",
     narrative:
-      "The German soldier is barely older than your loader. His helmet is gone and his eyes track every hatch noise.\n\nPrisoners are policy and conscience at once. The crew waits on {cmd}'s voice.",
+      "{approach} At {place}, the German soldier is barely older than your loader. His helmet is gone and his eyes track every hatch noise. — {weather}, {light}.\n\nPrisoners are policy and conscience at once. The crew waits on {cmd}'s voice.",
   },
   npc_padre_field: {
     atmosphere: "Collar dark with road dust — boots laced even anyway.",
     narrative:
-      "Padre Walsh sits on an ammo crate like it is a pew. He has tea that tastes like mercy and ration sugar.\n\nChaplains hear what soldiers won't say to each other. Accept the cup or keep moving.",
+      "{approach} At {place}, padre Walsh sits on an ammo crate like it is a pew. He has tea that tastes like mercy and ration sugar. — {weather}, {light}.\n\nChaplains hear what soldiers won't say to each other. Accept the cup or keep moving.",
   },
   npc_old_farmer: {
     atmosphere: "A dog that has not stopped growling since you idled.",
     narrative:
-      "The farmer stays on his porch. His coat hangs on him like a sack. He knows which uniform takes chickens and which takes excuses.\n\nLocals remember kindness and theft the same way. Choose what story travels ahead of you.",
+      "{approach} At {place}, the farmer stays on his porch. His coat hangs on him like a sack. He knows which uniform takes chickens and which takes excuses. — {weather}, {light}.\n\nLocals remember kindness and theft the same way. Choose what story travels ahead of you.",
   },
   foot_lines: {
     narrative:
-      "A jeep passes at unsafe speed. Someone throws a canteen without stopping — charity at velocity.\n\nWater is scarce and directions scarcer. Share the swallow or chase the dust while you still can.",
+      "{approach} At {place}, a jeep passes at unsafe speed. Someone throws a canteen without stopping — charity at velocity. — {weather}, {light}.\n\nWater is scarce and directions scarcer. Share the swallow or chase the dust while you still can.",
   },
   foot_gate: {
     narrative:
-      "A farm gate blocks the trace. Wire new since yesterday. Someone wanted this lane to hurt.\n\nOn foot, every obstacle is personal. Climb, cut, or find another way before the light goes.",
+      "{approach} At {place}, a farm gate blocks the trace. Wire new since yesterday. Someone wanted this lane to hurt. — {weather}, {light}.\n\nOn foot, every obstacle is personal. Climb, cut, or find another way before the light goes.",
   },
   foot_farm: {
     narrative:
-      "A barn still standing — rare luck. Hay smell and the chance of eggs, if the owner is gone or generous.\n\nHungry crews make bad decisions. Forage quick or keep moving before someone shoots at thieves.",
+      "{approach} At {place}, a barn still standing — rare luck. Hay smell and the chance of eggs, if the owner is gone or generous. — {weather}, {light}.\n\nHungry crews make bad decisions. Forage quick or keep moving before someone shoots at thieves.",
   },
   foot_checkpoint: {
     narrative:
-      "MPs with clipboards and tired eyes. They want names, unit, destination — paper proof you belong on this road.\n\nCheckpoints eat time and nerve. Answer straight or risk a hold that outlasts the war.",
+      "{approach} At {place}, mPs with clipboards and tired eyes. They want names, unit, destination — paper proof you belong on this road. — {weather}, {light}.\n\nCheckpoints eat time and nerve. Answer straight or risk a hold that outlasts the war.",
   },
   foot_dog: {
     narrative:
-      "A dog follows at distance — ribs showing, tail uncertain. It thinks you might be food or family.\n\nSmall mercies cost nothing and sometimes cost everything. Shoo it or share what you cannot spare.",
+      "{approach} At {place}, a dog follows at distance — ribs showing, tail uncertain. It thinks you might be food or family. — {weather}, {light}.\n\nSmall mercies cost nothing and sometimes cost everything. Shoo it or share what you cannot spare.",
   },
   social_drunk: {
     atmosphere: "Cheap liquor and cheaper laughter — courage in a canteen cup.",
     narrative:
-      "Someone in the column got into the rum ration early. Jokes land too hard. Eyes shine wrong.\n\nDrunk nights become morning regrets. Cut it off, join one toast, or let it burn out on its own.",
+      "{approach} At {place}, someone in the column got into the rum ration early. Jokes land too hard. Eyes shine wrong. — {weather}, {light}.\n\nDrunk nights become morning regrets. Cut it off, join one toast, or let it burn out on its own.",
   },
   social_found_item: {
     atmosphere: "Metal glint in mud — not a mine, something smaller and older.",
     narrative:
-      "The loader holds up a pocket watch that stopped at 3:17. Nobody claims it. Everybody knows what that means.\n\nFound things become charms or ghosts. Decide before superstition decides for the crew.",
+      "{approach} At {place}, the loader holds up a pocket watch that stopped at 3:17. Nobody claims it. Everybody knows what that means. — {weather}, {light}.\n\nFound things become charms or ghosts. Decide before superstition decides for the crew.",
   },
   social_new_arrival: {
     atmosphere: "A replacement who still says sir like he means it.",
     narrative:
-      "Fresh bars of soap in his kit and questions he is too smart to ask out loud.\n\nNew men watch veterans for cues. One evening sets whether he becomes crew or cargo.",
+      "{approach} At {place}, fresh bars of soap in his kit and questions he is too smart to ask out loud. — {weather}, {light}.\n\nNew men watch veterans for cues. One evening sets whether he becomes crew or cargo.",
   },
   social_dog_returns: {
     atmosphere: "Paws on steel — a whine the intercom cannot drown.",
     narrative:
-      "The dog from yesterday is back, muddy and sure you owe it dinner.\n\nAnimals break rules about war and attachment. Keep it, chase it, or pretend you never noticed.",
+      "{approach} At {place}, the dog from yesterday is back, muddy and sure you owe it dinner. — {weather}, {light}.\n\nAnimals break rules about war and attachment. Keep it, chase it, or pretend you never noticed.",
   },
   social_letters_censor: {
     atmosphere: "Ink smudged where censor blacked out a name.",
     narrative:
-      "Mail call with holes in every paragraph. The loader reads what is left and fills silence badly.\n\nCensored words still land. Help him write around the blanks or let him stew alone.",
+      "{approach} At {place}, mail call with holes in every paragraph. The loader reads what is left and fills silence badly. — {weather}, {light}.\n\nCensored words still land. Help him write around the blanks or let him stew alone.",
   },
   tank_replace_fork: {
     atmosphere: "New hull smell under old habits — same names, different steel.",
     narrative:
-      "Division handed you a replacement tank. The crew walks around it like a stranger at the table.\n\n{tank} is new but the crew is not. Someone has to claim this metal before the next fight.",
+      "{approach} At {place}, division handed you a replacement tank. The crew walks around it like a stranger at the table. — {weather}, {light}.\n\n{tank} is new but the crew is not. Someone has to claim this metal before the next fight.",
   },
   followup_huertgen_shell: {
     narrative:
-      "A shell casing lodged in the mantlet seam. Nobody remembers which exchange it came from.\n\nKeep it as proof or throw it away — either way the Hürtgen follows you inside the hull.",
+      "{approach} At {place}, a shell casing lodged in the mantlet seam. Nobody remembers which exchange it came from. — {weather}, {light}.\n\nKeep it as proof or throw it away — either way the Hürtgen follows you inside the hull.",
   },
   followup_bulge_survivor: {
     narrative:
-      "Someone at a depot recognizes {tank} from the Bulge. He stares too long. He asks if {cmd} is still with you.\n\nTruth or mercy — pick before his silence becomes everybody's question.",
+      "{approach} At {place}, someone at a depot recognizes {tank} from the Bulge. He stares too long. He asks if {cmd} is still with you. — {weather}, {light}.\n\nTruth or mercy — pick before his silence becomes everybody's question.",
   },
   w19_t2_human_piano: {
     atmosphere: "One upright key still sounds — wrong note in all this ruin.",
     narrative:
-      "A piano in a collapsed parlor. One key still works when the loader presses it.\n\nMusic out here is either healing or madness. Play, stop him, or listen until the column moves.",
+      "{approach} At {place}, a piano in a collapsed parlor. One key still works when the loader presses it. — {weather}, {light}.\n\nMusic out here is either healing or madness. Play, stop him, or listen until the column moves.",
   },
   w19_t2_npc_dentist: {
     atmosphere: "Drill hand on a canteen cup — civilian trade pressed into uniform.",
     narrative:
-      "A captured dentist turned aid station clerk offers to look at teeth and nerves alike.\n\nPain makes cowards of good soldiers. Sit in the chair or keep your jaw clenched.",
+      "{approach} At {place}, a captured dentist turned aid station clerk offers to look at teeth and nerves alike. — {weather}, {light}.\n\nPain makes cowards of good soldiers. Sit in the chair or keep your jaw clenched.",
     preChoiceNpc: {
       speaker: "Dr. Weiss",
       line: "Open wide. I fix what I can. The rest we both pretend is fine.",
@@ -229,18 +229,18 @@ function defaultTaskBeat(id: string, ev: RuntimeEvent): string {
   return pool[stableIndex(id, pool.length)]!;
 }
 
-function padSituationParagraph(situation: string, atmosphere: string): string {
+function padSituationParagraph(
+  situation: string,
+  atmosphere: string,
+  catalogId: string,
+  kind: RuntimeEvent["kind"],
+): string {
   const trimmed = situation.trim();
   if (countWords(trimmed) >= MIN_SITUATION_WORDS) {
-    return ensureGroundingInSituation(trimmed);
+    return weaveSituationParagraph(trimmed, catalogId, kind);
   }
   const withAtmosphere = `${atmosphere.trim()} ${trimmed}`.trim();
-  if (countWords(withAtmosphere) >= MIN_SITUATION_WORDS) {
-    return ensureGroundingInSituation(withAtmosphere);
-  }
-  return ensureGroundingInSituation(
-    `${withAtmosphere} {approach} — {light} at {place}, {timeOfDay} settling on the crew.`,
-  );
+  return weaveSituationParagraph(withAtmosphere, catalogId, kind);
 }
 
 function finalizePeopleNarrative(
@@ -254,7 +254,7 @@ function finalizePeopleNarrative(
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const situation = padSituationParagraph(parts[0] ?? "", atmosphere);
+  const situation = padSituationParagraph(parts[0] ?? "", atmosphere, id, ev.kind);
   let task = parts[1] ?? "";
 
   if (

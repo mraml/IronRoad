@@ -27,12 +27,11 @@ describe("groundingProseLint", () => {
     expect(violations, violations.join("\n")).toEqual([]);
   });
 
-  it("pool events include grounding tokens in Situation paragraph", () => {
+  it("pool events pass natural grounding prose lint", () => {
     const violations: string[] = [];
     for (const ev of Object.values(EVENT_CATALOG)) {
       violations.push(...validateEventGroundingProse(ev));
     }
-    const groundingOnly = violations.filter((v) => v.includes("grounding token"));
-    expect(groundingOnly.length, groundingOnly.slice(0, 20).join("\n")).toBe(0);
+    expect(violations.length, violations.slice(0, 25).join("\n")).toBe(0);
   });
 });

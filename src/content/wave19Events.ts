@@ -550,7 +550,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     kind: "supply",
     atmosphere: "Spare track pins rattle in a crate that smells like machine oil and hope.",
     narrative:
-      "A knocked-out column left parts behind — usable if you dare stop.\n\nLoot, share, or roll past.",
+      "{approach} At {place}, a knocked-out column left parts behind — usable if you dare stop. — {weather}, {light}.\n\nLoot, share, or roll past.",
     useDice: true,
     choices: [
       {
@@ -588,7 +588,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     moralWeight: true,
     atmosphere: "A cart blocks the verge. Eyes that have already seen too much.",
     narrative:
-      "Civilians on the road shoulder — {objective} waits behind them.\n\nHelp, hurry, or pretend you don't see.",
+      "{approach} At {place}, civilians on the road shoulder — {objective} waits behind them. — {weather}, {light}.\n\nHelp, hurry, or pretend you don't see.",
     choices: [
       {
         id: "help",
@@ -621,7 +621,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     kind: "human_moment",
     atmosphere: "A church bell still works. That's either faith or defiance.",
     narrative:
-      "The bell rings once in a ruined town.\n\nInvestigate, silence it, or leave the ghosts alone.",
+      "{approach} At {place}, the bell rings once in a ruined town. — {weather}, {light}.\n\nInvestigate, silence it, or leave the ghosts alone.",
     choices: [
       {
         id: "look",
@@ -657,7 +657,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "Hot food behind the lines — rare as honesty.",
     narrative:
-      "A cook truck offers stew if you have time and stories.\n\nSit, trade rumors, or decline.",
+      "{approach} At {place}, a cook truck offers stew if you have time and stories. — {weather}, {light}.\n\nSit, trade rumors, or decline.",
     preChoiceNpc: {
       speaker: "Cook",
       line: "You look like men who eat standing up. Sit if you want.",
@@ -845,7 +845,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     kind: "historical_anchor",
     atmosphere: "Münster in rubble. Victory looks like dust and cellars.",
     narrative:
-      "Urban fight through Münster — {objective} in the cathedral quarter.\n\nEvery floor might shoot.",
+      "{approach} At {place}, urban fight through Münster — {objective} in the cathedral quarter. — {weather}, {light}.\n\nEvery floor might shoot.",
     stakes: "critical",
     stakesNote: "Urban anchor — clearance house by house.",
     useDice: true,
@@ -968,7 +968,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     kind: "briefing",
     atmosphere: "Columns staged on three horizons — smoke that will not declare itself.",
     narrative:
-      "This is the corridor. Hold speed, hold intervals, do not stop for souvenirs.\n\n{objective} — then someone goes home if the math holds.",
+      "{approach} At {place}, this is the corridor. Hold speed, hold intervals, do not stop for souvenirs. — {weather}, {light}.\n\n{objective} — then someone goes home if the math holds.",
     quote: '{ldr}: "Last grid on the roster. Move like it."',
     preChoiceNpc: {
       speaker: "{briefer}",

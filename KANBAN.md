@@ -488,6 +488,8 @@
 | 29   | Done   | Stance step + combat turn loop + `stanceOptions.ts` |
 | 30   | Done   | All `useDice` kinds + UI + SAVE_VERSION 6           |
 | 31   | Done   | Label pools + retire generic depth on dice events   |
+| 32   | Done   | Per-day grounding tokens + STAR audit               |
+| 33   | Done   | Curated grounding prose — natural token weaving     |
 
 ---
 
@@ -507,10 +509,20 @@
 - [x] **`dayLocations.ts`** — location taxonomy + seeded per-day picks by mission archetype and environment
 - [x] **`environmentProse.ts`** — `{weather}`, `{light}`, `{temp}`, `{activity}` from `EnvironmentId` + time of day
 - [x] **Template vars + generator** — `buildDayGroundingVars`, per-event `{timeOfDay}`; `DayGroundingSnapshot` on `MissionDayPlan`; `SAVE_VERSION` **7**
-- [x] **`groundingProse.ts`** — banned fragment lint, grounding token rule, `patchCatalogGrounding` post-pass
+- [x] **`groundingProse.ts`** — banned fragment lint, grounding token rule; Wave 33 adds natural-weave lint (mechanical suffix retired)
 - [x] **Fragment purge** — `starProsePatch`, `starPeopleProsePatch`, `encounterDepth`, `tacticalEncounter` fallbacks
 - [x] **Area entry alignment** — `buildAreaEntryBeat` uses day `{placeName}`; env atmosphere enrichment retained
 - [x] **Tests** — `dayLocations`, `environmentProse`, `generator.grounding`, `groundingProseLint`, smoke banned-fragment check
+
+---
+
+## Done — Wave 33 (Curated grounding prose)
+
+- [x] **`groundingProse.ts`** — `validateNaturalGrounding`, banned mechanical suffix, kind-specific `weaveSituationParagraph` openers
+- [x] **Curated STAR patches** — travel/supply, combat/anchors, people maps + wave13/18/19 pool sources weave `{approach}`, `{place}`, `{weather}`, `{light}`
+- [x] **Algorithmic fallbacks** — `starProsePatch` / `starPeopleProsePatch` use kind-specific openers instead of trailing suffix
+- [x] **Retire post-pass** — removed `patchCatalogGrounding` from catalog load; inventory + lint hard-fail on mechanical suffix
+- [x] **Tests** — `groundingProseInventory.test.ts`, updated `groundingProseLint.test.ts`
 
 ---
 
