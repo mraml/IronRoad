@@ -768,6 +768,8 @@ Iron Road is **text-forward**. Prose is authored in **STAR** order (Situation �
 
 **Area entry (Wave 34):** Sector-entry slide shares the day's `{approach}` from the location profile. `{briefer}` speaks a sharp sector order via `brieferLine` (no second physical intro — framing slide already introduced the officer). First pool event of the day uses a lighter continuation opener, not the full approach paragraph.
 
+**Pool Task prose (Wave 35):** Pool STAR Task ¶2 weaves `{objective}` as spoken pressure — never `Objective:` metadata labels. Enforced via `validatePoolTaskProse` on `GENERIC_POOL` + tier-2 IDs.
+
 **Banned filler:** No generic padding such as _"The column holds while the road decides"_, _"The crew waits on what you do next"_, or _"the road asks for the real commitment"_ — use scene-specific pressure with grounding tokens instead.
 
 **NPC briefing rule (Wave 27):** Mission bookends and interactive `briefing_*` events read as **one officer briefing the crew** — not stacked metadata.

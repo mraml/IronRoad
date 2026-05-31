@@ -75,43 +75,43 @@ const ATMOSPHERE_BY_KIND: Record<EventKind, readonly string[]> = {
 
 const TASK_BEAT_BY_KIND: Record<EventKind, readonly string[]> = {
   travel: [
-    "Objective: {objective}. The route will not stay open on courtesy — every halt is a gift to whoever owns the high ground.",
+    "{cmd} owes the route clean passage. {objective} will not wait — the route will not stay open on courtesy; every halt is a gift to whoever owns the high ground.",
     "Miles to make before dark and {objective} will not wait. Move now or explain later to someone who does not care.",
     "Grid, clock, and fuel point at {objective}. Hesitation buys a longer walk tomorrow.",
   ],
   supply: [
-    "Objective: {objective} still burns fuel and chews rounds whether you resupply cleanly or not.",
+    "{objective} still burns fuel and chews rounds whether you resupply cleanly or not.",
     "Every crate trades against time. {objective} does not pause while you haggle.",
     "Salvage and ammunition feed one ledger. {objective} is the line item that makes shortages personal.",
   ],
   tank_combat: [
-    "Objective: {objective}. Win here or arrive late with less hull than the mission allows.",
+    "{cmd} keeps the turret on the lane. {objective} before {timeOfDay} — win here or arrive late with less hull than the mission allows.",
     "Spend rounds, spend nerve, keep moving toward {objective}. A brew-up on this lane writes its own report.",
     "Command wants {objective} on schedule. The enemy wants your crew in the ditch.",
   ],
   infantry_combat: [
-    "Objective: {objective}. Fausts and rifles do not respect your armor — clear this ground or carry the delay.",
+    "{objective} before {timeOfDay} — fausts and rifles do not respect your armor; clear this ground or carry the delay.",
     "Infantry in cover taxes every minute. {objective} waits past this treeline if enough of you still fit inside.",
     "Suppress, break contact, or spend HE — pick a posture before {objective} becomes someone else's mission.",
   ],
   defensive_stand: [
-    "Objective: {objective} depends on this line holding longer than the enemy's patience.",
+    "{objective} depends on this line holding longer than the enemy's patience.",
     "They will come again with more tube. {objective} is downstream — you are the valve.",
     "Hold until the clock says move, not until comfort says stop.",
   ],
   offensive_assault: [
-    "Objective: {objective}. Push costs fuel, nerve, and bodies — commit before the smoke lifts.",
+    "{cmd} calls the push. {objective} before the smoke lifts — push costs fuel, nerve, and bodies.",
     "The assault lane closes the moment you hesitate. {objective} is why you are exposed out here.",
     "Speed is armor and silence is death. {objective} waits on the far side of whatever fires back.",
   ],
   elite_encounter: [
-    "Objective: {objective}. Named metal on the road means named consequences.",
-    "Division watches the clock; the enemy watches your flank. {objective} still needs you intact.",
-    "Elite guns rewrite the odds. {objective} does not downgrade because the briefing was optimistic.",
+    "Named metal on the road means named consequences — {objective} still needs you intact enough to finish.",
+    "Division watches the clock; the enemy watches your flank. {objective} does not downgrade because the briefing was optimistic.",
+    "Elite guns rewrite the odds. {cmd} keeps {objective} in front of every trigger pull.",
   ],
   historical_anchor: [
-    "Objective: {objective}. What you do in the next minutes joins a record that outlasts the crew.",
-    "This grid square will be in someone's memoir. {objective} is the task; the cost is whatever the place demands.",
+    "What you do in the next minutes joins a record that outlasts the crew — {objective} is the task; the cost is whatever the place demands.",
+    "This grid square will be in someone's memoir. {objective} before {timeOfDay} or the history writes itself without you.",
     "The map says {objective}. The ground says prove it.",
   ],
   human_moment: [],

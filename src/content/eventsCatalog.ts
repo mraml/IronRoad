@@ -315,7 +315,7 @@ export const EVENT_CATALOG: Record<string, RuntimeEvent> = {
     stakesNote: "Tiger I in the gap — AP flank, WP break, or eat the first hit.",
     atmosphere: "Sloped armor catches the light wrong — too heavy to be anything friendly.",
     narrative:
-      "A long hull shadow slides across a hedgerow gap. The turret turns with patient menace.\n\nObjective: {objective}. Flank for AP, smoke and break, or hold the front plate and pray the gun is faster.",
+      "A long hull shadow slides across a hedgerow gap. The turret turns with patient menace.\n\n{cmd} keeps the turret on the gap. {objective} before {timeOfDay} — flank for AP, smoke and break, or hold the front plate and pray the gun is faster.",
     quote: '{gnr}: "I see him. Christ… I see him."',
     useDice: true,
     enemy: { idealAmmo: "AP", combatMod: -1, label: "Tiger I" },
@@ -473,7 +473,7 @@ export const EVENT_CATALOG: Record<string, RuntimeEvent> = {
     atmosphere:
       "A supply point that shouldn't exist anymore is somehow still operational. The man running it looks like he stopped sleeping two days ago.",
     narrative:
-      "A quartermaster gestures at crates half-buried in mud. His eyes are tracking the middle distance the way people do when they've heard incoming often enough to have a sense for it.\n\nObjective: {objective}. There's more here than you can carry. You have maybe three minutes.",
+      "A quartermaster gestures at crates half-buried in mud. His eyes are tracking the middle distance the way people do when they've heard incoming often enough to have a sense for it.\n\n{cmd} keeps the halt short. {objective} before {timeOfDay} — there's more here than you can carry; you have maybe three minutes.",
     quote: '{ldr}: "I can grab meds or bullets — not both. Your call, fast."',
     preChoiceNpc: {
       speaker: "Corporal Haas",

@@ -491,6 +491,7 @@
 | 32   | Done   | Per-day grounding tokens + STAR audit               |
 | 33   | Done   | Curated grounding prose — natural token weaving     |
 | 34   | Done   | Area entry NPC voice + day-location continuity      |
+| 35   | Done   | Pool prose polish — purge Objective: boilerplate    |
 
 ---
 
@@ -534,6 +535,16 @@
 - [x] **`approachContinued`** — first pool event uses lighter opener via `dayGroundingVars` (`approachMode`)
 - [x] **`NarrativeSlidePanel`** — briefer speech block on area entry slide
 - [x] **Tests** — `areaEntryProse.test.ts`, extended `generator.grounding.test.ts`
+
+---
+
+## Done — Wave 35 (Pool prose polish)
+
+- [x] **`validatePoolTaskProse`** — hard-fail `Objective:` label on pool STAR prose; `poolTaskProseLint.test.ts`
+- [x] **Curated travel/supply + combat/anchors** — Task ¶2 rewrites without metadata labels; improved bulk-weave Situations
+- [x] **`wave16Events.ts`** — tier-2 sources with full STAR + `{approach}` grounding weave
+- [x] **`starProsePatch`** — `TASK_BEAT_BY_KIND` templates without `Objective:` prefix
+- [x] **Base catalog** — `gen_supply_risk`, `gen_combat_tiger_lite` Task prose aligned
 
 ---
 

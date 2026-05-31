@@ -110,6 +110,48 @@ export function validateNpcBookendProse(...texts: (string | undefined)[]): strin
 /** Interactive briefing narrative — orders only; intro lives on mission brief slides. */
 const BRIEFING_SCENE_RE = /\b(grease[- ]?pencil|map board|spread(?:s|ing)? a map|chalk on)\b/i;
 
+const POOL_TASK_KINDS = new Set<RuntimeEvent["kind"]>([
+  "travel",
+  "supply",
+  "tank_combat",
+  "infantry_combat",
+  "defensive_stand",
+  "offensive_assault",
+  "elite_encounter",
+  "historical_anchor",
+  "human_moment",
+  "npc_conversation",
+]);
+
+/** Wave 35 — pool STAR prose must not use Objective: metadata labels. */
+export function validatePoolTaskProse(ev: RuntimeEvent): string | null {
+  if (ev.proseExempt) return null;
+  if (!POOL_TASK_KINDS.has(ev.kind)) {
+    if (!ev.id.startsWith("social_") && !ev.id.startsWith("foot_")) return null;
+  }
+  if (/Objective:/i.test(ev.narrative)) {
+    return `${ev.id}: pool narrative must not use Objective: label`;
+  }
+  if (ev.stakesNote && /Objective:/i.test(ev.stakesNote)) {
+    return `${ev.id}: pool stakesNote must not use Objective: label`;
+  }
+  return null;
+}
+
+export function inventoryPoolTaskProseIssues(
+  catalog: Record<string, RuntimeEvent>,
+  poolIds: readonly string[],
+): string[] {
+  const issues: string[] = [];
+  for (const id of poolIds) {
+    const ev = catalog[id];
+    if (!ev) continue;
+    const err = validatePoolTaskProse(ev);
+    if (err) issues.push(err);
+  }
+  return issues;
+}
+
 export function validateBriefingOrdersProse(narrative: string): string[] {
   const violations: string[] = [];
   if (/\{briefer\}/.test(narrative)) {
