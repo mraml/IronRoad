@@ -766,6 +766,8 @@ Iron Road is **text-forward**. Prose is authored in **STAR** order (Situation �
 | Use 1–2 grounding tokens per beat; lighter `{timeOfDay}` callbacks on later events in the same day | Repeat the full weather block every encounter after area entry |
 | Keep Task ¶2 on `{objective}` / stakes pressure                                                    | Move objective into Situation as `Objective:` boilerplate      |
 
+**Area entry (Wave 34):** Sector-entry slide shares the day's `{approach}` from the location profile. `{briefer}` speaks a sharp sector order via `brieferLine` (no second physical intro — framing slide already introduced the officer). First pool event of the day uses a lighter continuation opener, not the full approach paragraph.
+
 **Banned filler:** No generic padding such as _"The column holds while the road decides"_, _"The crew waits on what you do next"_, or _"the road asks for the real commitment"_ — use scene-specific pressure with grounding tokens instead.
 
 **NPC briefing rule (Wave 27):** Mission bookends and interactive `briefing_*` events read as **one officer briefing the crew** — not stacked metadata.
@@ -782,17 +784,17 @@ Iron Road is **text-forward**. Prose is authored in **STAR** order (Situation �
 
 **STAR migration status:**
 
-| Tranche                                           | STAR status                                                            |
-| ------------------------------------------------- | ---------------------------------------------------------------------- |
-| Campaign bookends (opener / milestone / epilogue) | NPC-forward prose (Wave 27)                                            |
-| Mission bookends + interactive briefings (9)      | NPC-forward prose (Wave 27)                                            |
-| Mission brief slides                              | Compliant (Wave 22)                                                    |
-| Area entry pools                                  | Compliant (Wave 22)                                                    |
-| human/NPC/social/foot                             | Compliant (Wave 23)                                                    |
-| Travel/supply pool                                | Authored grounding (Wave 33)                                           |
-| Combat/anchors pool                               | Authored grounding (Wave 33)                                           |
-| Auto encounter depth                              | Compliant (Wave 28)                                                    |
-| Area entry NPC voice (optional)                   | Deferred — same `{briefer}` doctrine as bookends; not blocking release |
+| Tranche                                           | STAR status                               |
+| ------------------------------------------------- | ----------------------------------------- |
+| Campaign bookends (opener / milestone / epilogue) | NPC-forward prose (Wave 27)               |
+| Mission bookends + interactive briefings (9)      | NPC-forward prose (Wave 27)               |
+| Mission brief slides                              | Compliant (Wave 22)                       |
+| Area entry pools                                  | Compliant (Wave 22)                       |
+| human/NPC/social/foot                             | Compliant (Wave 23)                       |
+| Travel/supply pool                                | Authored grounding (Wave 33)              |
+| Combat/anchors pool                               | Authored grounding (Wave 33)              |
+| Auto encounter depth                              | Compliant (Wave 28)                       |
+| Area entry pools                                  | NPC voice + location continuity (Wave 34) |
 
 ### 6.1a Narrative & immersion decisions (settled)
 
@@ -1506,7 +1508,6 @@ Items acknowledged but deferred:
 - Illustrated event cards
 - Alternate theaters (Pacific, North Africa)
 - Communication limits playtesting and tuning
-- Area entry NPC voice (optional content pass — `{briefer}` at sector entry)
 - Multi-turn tactical encounters supersede single-roll + generic auto follow-ups for `useDice` events (Wave 29+ shipped)
 
 **Shipped v0.19 (solo release):** Trauma v2 complete behaviors (§3A); catalog prose lint (§2.10); solo hidden objectives; milestone achievements + charm codex journal tab; Wave 19 content to **180+** combined procedural pool; `SAVE_VERSION` **3**.

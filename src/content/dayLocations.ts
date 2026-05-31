@@ -337,3 +337,34 @@ export function pickDayLocation(
     nextCounter: counter + 2,
   };
 }
+
+const APPROACH_CONTINUED: Record<LocationKind, readonly string[]> = {
+  town_center: ["At {place},", "{light} on {place} —"],
+  village: ["At {place},", "Still at {place} — {light} —"],
+  farm: ["At {place},", "{weather} — {light} at {place} —"],
+  factory: ["Inside {place},", "{light} on {place} —"],
+  camp: ["At {place},", "The halt at {place} — {light} —"],
+  friendly_base: ["At {place},", "{light} over {place} —"],
+  enemy_line: ["On the {place} line,", "{light} on {place} —"],
+  river_crossing: ["At {place},", "{weather} at {place} —"],
+  valley: ["In {place},", "{light} down {place} —"],
+  county_road: ["On the trace at {place},", "{weather} — {light} —"],
+  hill_switchbacks: ["On the switchbacks at {place},", "{light} on {place} —"],
+  rolling_plains: ["Across {place},", "{weather} — {light} —"],
+  district: ["In {place},", "{light} on {place} —"],
+  region_sector: ["In {place},", "{weather} at {place} —"],
+};
+
+/** Lighter opener for first pool event after area entry (Wave 34). */
+export function pickApproachContinued(
+  seed: string,
+  missionIndex: number,
+  dayIndex: number,
+  eventIndex: number,
+  kind: LocationKind,
+): string {
+  const pool = APPROACH_CONTINUED[kind] ?? APPROACH_CONTINUED.region_sector;
+  const slot = missionIndex * 17 + dayIndex * 5 + eventIndex * 2 + 41;
+  const idx = drawIntInclusive(seed, slot, 0, pool.length - 1);
+  return pool[idx]!;
+}

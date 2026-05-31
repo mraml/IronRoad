@@ -20,6 +20,7 @@ export function NarrativeSlidePanel({
   const atmosphere = areaEntry?.atmosphere ?? slide?.atmosphere;
   const narrative = areaEntry?.narrative ?? slide?.narrative;
   const quote = slide?.quote;
+  const brieferLine = areaEntry?.brieferLine;
 
   return (
     <>
@@ -39,6 +40,12 @@ export function NarrativeSlidePanel({
       )}
       {atmosphere && <p className="atmosphere">{atmosphere}</p>}
       {narrative && <p style={{ whiteSpace: "pre-wrap" }}>{narrative}</p>}
+      {brieferLine && (
+        <div className="speech-block">
+          <span className="speech-speaker">{brieferLine.speaker}</span>
+          <span className="speech-line">"{brieferLine.line}"</span>
+        </div>
+      )}
       {quote && <p style={{ fontStyle: "italic" }}>{quote}</p>}
       <button type="button" className="choiceBtn" onClick={onContinue}>
         {continueLabel}

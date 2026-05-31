@@ -121,6 +121,12 @@ export function formatAreaEntry(entry: AreaEntryBeat, vars: Record<string, strin
     placeName: substituteTemplate(entry.placeName, vars),
     atmosphere: substituteTemplate(entry.atmosphere, vars),
     narrative: substituteTemplate(entry.narrative, vars),
+    brieferLine: entry.brieferLine
+      ? {
+          speaker: substituteTemplate(entry.brieferLine.speaker, vars),
+          line: substituteTemplate(entry.brieferLine.line, vars),
+        }
+      : undefined,
   };
 }
 

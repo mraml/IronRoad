@@ -490,6 +490,7 @@
 | 31   | Done   | Label pools + retire generic depth on dice events   |
 | 32   | Done   | Per-day grounding tokens + STAR audit               |
 | 33   | Done   | Curated grounding prose — natural token weaving     |
+| 34   | Done   | Area entry NPC voice + day-location continuity      |
 
 ---
 
@@ -526,10 +527,19 @@
 
 ---
 
+## Done — Wave 34 (Area entry NPC voice + continuity)
+
+- [x] **`AreaEntryBeat.brieferLine`** — seeded archetype sector orders; `{briefer}` from mission brief officer
+- [x] **`areaEntries.ts` + `areaEntryLines.ts`** — area slide opens with day `{approach}`; env atmosphere + staging Task ¶2
+- [x] **`approachContinued`** — first pool event uses lighter opener via `dayGroundingVars` (`approachMode`)
+- [x] **`NarrativeSlidePanel`** — briefer speech block on area entry slide
+- [x] **Tests** — `areaEntryProse.test.ts`, extended `generator.grounding.test.ts`
+
+---
+
 ## Next
 
 - Solo release playtest pass on mobile/PWA
-- Optional: area entry NPC voice (deferred in spec)
 - Optional: more discovery/achievement entries as content authors add beats
 
 ---

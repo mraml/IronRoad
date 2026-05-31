@@ -26,6 +26,7 @@ import {
 } from "../content/eventsCatalog";
 import { isElite, isHumanOrNpc, isTravelOrSupply } from "../content/poolKinds";
 import { pickAreaEntryTemplate, buildAreaEntryBeat } from "../content/areaEntries";
+import { pickBrieferForMission } from "../content/briefers";
 import { pickDayLocation } from "../content/dayLocations";
 import { pickOpenerVariant } from "../content/campaignOpeners";
 import { framingSlideForMission } from "../content/missionBriefFraming";
@@ -95,6 +96,8 @@ function buildMissionDayPlan(args: {
   c = locationResult.nextCounter;
   const locationPick = locationResult.pick;
   const eventsInDay = Math.max(args.eventIds.length, 1);
+  const briefer = pickBrieferForMission(args.seed, args.missionIndex, args.briefingArchetype);
+  const groundingExtras = { briefer };
 
   const events = args.eventIds.map((eid, eventIndex) => {
     const vars = buildDayGroundingVars({
@@ -109,6 +112,8 @@ function buildMissionDayPlan(args: {
       crew: args.crew,
       tankName: args.tankName,
       objective: args.objective,
+      approachMode: eventIndex === 0 ? "continued" : "full",
+      extras: groundingExtras,
     });
     return formatEventStrings(cloneEvent(eid), vars);
   });
@@ -125,10 +130,20 @@ function buildMissionDayPlan(args: {
     crew: args.crew,
     tankName: args.tankName,
     objective: args.objective,
+    approachMode: "full",
+    extras: groundingExtras,
   });
   const picked = pickAreaEntryTemplate(args.seed, c, args.environment);
   c = picked.nextCounter;
-  const areaEntry = formatAreaEntry(buildAreaEntryBeat(picked.template, areaVars), areaVars);
+  const brieferPick = buildAreaEntryBeat(picked.template, areaVars, {
+    seed: args.seed,
+    counter: c,
+    missionIndex: args.missionIndex,
+    dayIndex: args.dayIndex,
+    archetype: args.briefingArchetype,
+  });
+  c = brieferPick.nextCounter;
+  const areaEntry = formatAreaEntry(brieferPick.beat, areaVars);
   const dayGrounding = snapshotFromGroundingVars(locationPick, areaVars);
 
   return {
@@ -637,7 +652,7 @@ export function backfillMissionNarrative(
   startCounter: number,
 ): { mission: ActiveMission; nextCounter: number } {
   const hasBrief = mission.missionBriefPages?.length;
-  const hasArea = mission.days.every((d) => d.areaEntry?.placeName);
+  const hasArea = mission.days.every((d) => d.areaEntry?.placeName && d.areaEntry.brieferLine);
   const hasFraming = mission.missionBriefPages?.[0]?.narrative.includes("meets you at");
   const hasGrounding = mission.days.every((d) => d.dayGrounding?.placeName);
   if (hasBrief && hasArea && hasFraming && hasGrounding)
@@ -672,7 +687,7 @@ export function backfillMissionNarrative(
   }
 
   const days = mission.days.map((day, d) => {
-    if (day.areaEntry?.placeName && day.dayGrounding?.placeName) return day;
+    if (day.areaEntry?.brieferLine && day.dayGrounding?.placeName) return day;
     const eventIds = day.events.map((ev) => ev.id);
     const built = buildMissionDayPlan({
       seed,

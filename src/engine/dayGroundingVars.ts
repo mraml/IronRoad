@@ -1,4 +1,9 @@
-import { crowdProse, type DayLocationPick, type LocationKind } from "../content/dayLocations";
+import {
+  crowdProse,
+  pickApproachContinued,
+  type DayLocationPick,
+  type LocationKind,
+} from "../content/dayLocations";
 import { deriveEnvironmentProse } from "../content/environmentProse";
 import { seasonProseTag } from "../content/areaEntries";
 import { deriveCampaignCalendar } from "./campaignCalendar";
@@ -25,6 +30,8 @@ export interface DayGroundingInput {
   crew: CrewMember[];
   tankName: string;
   objective: string;
+  /** full = location approach; continued = lighter opener for first pool event after area entry */
+  approachMode?: "full" | "continued";
   extras?: Partial<NarrativeTemplateVars>;
 }
 
@@ -41,6 +48,17 @@ export function buildDayGroundingVars(input: DayGroundingInput): NarrativeTempla
   const tmpl = input.locationPick.template;
   const placeGrid = input.locationPick.placeGrid;
   const partialGrid = { placeGrid };
+  const fullApproach = substituteTemplate(tmpl.approach, partialGrid);
+  const approach =
+    input.approachMode === "continued"
+      ? pickApproachContinued(
+          input.runSeed,
+          input.missionIndex,
+          input.dayIndex,
+          input.eventIndex,
+          input.locationPick.kind,
+        )
+      : fullApproach;
 
   return narrativeVars(input.crew, input.tankName, input.objective, {
     season: seasonProseTag(input.season),
@@ -50,7 +68,7 @@ export function buildDayGroundingVars(input: DayGroundingInput): NarrativeTempla
     placeGrid,
     place: substituteTemplate(tmpl.place, partialGrid),
     placeName: substituteTemplate(tmpl.placeName, partialGrid),
-    approach: substituteTemplate(tmpl.approach, partialGrid),
+    approach,
     crowd: crowdProse(tmpl.crowd),
     weather: envProse.weather,
     light: envProse.light,
@@ -64,12 +82,15 @@ export function snapshotFromGroundingVars(
   locationPick: DayLocationPick,
   vars: NarrativeTemplateVars,
 ): DayGroundingSnapshot {
+  const fullApproach = substituteTemplate(locationPick.template.approach, {
+    placeGrid: locationPick.placeGrid,
+  });
   return {
     locationKind: locationPick.kind,
     placeGrid: locationPick.placeGrid,
     placeName: vars.placeName,
     place: vars.place,
-    approach: vars.approach,
+    approach: fullApproach,
     crowd: vars.crowd,
   };
 }
@@ -111,6 +132,7 @@ export function groundingVarsForPlay(
       crew: s.crew,
       tankName: s.tank.name || "The hull",
       objective,
+      approachMode: eventIndex === 0 ? "continued" : "full",
     });
   }
   return narrativeVars(s.crew, s.tank.name || "The hull", objective);

@@ -17,5 +17,6 @@ describe("missionBriefs", () => {
     expect(m.briefingArchetype).toBeTruthy();
     expect(m.days[0]?.areaEntry.placeName.length).toBeGreaterThan(5);
     expect(m.days[0]?.areaEntry.narrative.length).toBeGreaterThan(40);
+    expect(m.days[0]?.areaEntry.brieferLine?.line.length).toBeGreaterThan(10);
   });
 });

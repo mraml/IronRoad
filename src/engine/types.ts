@@ -209,6 +209,8 @@ export interface AreaEntryBeat {
   atmosphere: string;
   narrative: string;
   sensoryFocus: SensoryFocus;
+  /** Sharp sector order from mission briefer (Wave 34). */
+  brieferLine?: { speaker: string; line: string };
 }
 
 export interface RuntimeEvent {
