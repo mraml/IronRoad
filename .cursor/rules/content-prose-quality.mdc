@@ -1,0 +1,94 @@
+---
+description: Iron Road prose quality rules for event authoring. Apply whenever writing or editing narrative, atmosphere, choice labels, presenceNote, or outcomeText in the game catalog.
+alwaysApply: false
+---
+
+# Iron Road Content Prose Quality
+
+Full reference: [`CONTENT_STYLE_GUIDE.md`](../../CONTENT_STYLE_GUIDE.md). STAR structure: [`IRON_ROAD_SPEC.md`](../../IRON_ROAD_SPEC.md) §6.1.
+
+## Voice test
+
+Before accepting any prose line, ask: **"Could this appear in any WW2 novel, or only in this specific beat right now?"** If it could appear anywhere, rewrite it.
+
+## Hard rules (always apply)
+
+### 1. No significance inflation
+Do not frame tactical moments as historically important. Banned phrases: `testament to`, `underscores the`, `pivotal moment`, `pivotal role`, `crucial`, `enduring legacy`, `reflects the broader`, `contributing to the`, `a reminder of`, `serves as a`, `stands as a`, `marks a turning point`, `indelible`, `the weight of history`, `highlights the importance`.
+
+These are in `BANNED_PROSE_FRAGMENTS` and will fail the prose lint test.
+
+### 2. No trailing -ing analysis clauses
+Situation ¶1 and atmosphere lines must end on a physical fact or a terse consequence. Never end a beat sentence with a present-participle clause that names an emotion, value, or historical category.
+
+- Bad: "The crew pushed forward, demonstrating their resolve."
+- Bad: "The tank moved through the smoke, reflecting the chaos of battle."
+- Good: "The tank moves through the smoke. The far bank is anyone's guess."
+
+### 3. One em-dash per sentence maximum
+Em-dashes cut; they do not pad. If a sentence needs a second em-dash, split it into two sentences.
+
+- Bad: "The gun — already loaded — pointed at the viewport — no time to react."
+- Good: "The gun is already loaded. The driver has no time."
+
+### 4. No rule-of-three adjective stacks in descriptions
+Adjective and noun triplets are an LLM statistical default. Compress to one concrete image.
+
+- Bad: "The crew was tired, cold, and afraid."
+- Good: "Three days without sleep; the tank smells like burnt rubber."
+
+### 5. No copula evasion
+Replace "is" with a direct verb, not with `serves as`, `stands as`, `acts as`, `functions as`, `represents`.
+
+- Bad: "The crossroads serves as the main supply axis."
+- Good: "The crossroads runs through the main supply axis."
+
+### 6. No negative parallelisms
+Do not retroactively challenge an implied misconception to seem nuanced.
+
+- Bad: "This wasn't just a tactical retreat — it was a test of character."
+- Good: "The crew pulled back. Orders or instinct — same result."
+
+### 7. No synonym cycling
+Pick the correct term for the beat and repeat it. Do not rotate synonyms to avoid repetition.
+
+- Bad: "The tank... the vehicle... the machine... the iron beast..."
+- Good: "The tank" throughout.
+
+## Field rules
+
+### Situation ¶1
+- One primary sense per beat
+- End on concrete physical fact or consequence — not -ing clause, not significance frame
+- Grounding tokens (`{approach}`, `{place}`, `{light}`) woven inline — no trailing dumps
+- No historical/thematic framing ("a battle that…", "this moment…")
+
+### Task ¶2
+- Concrete pressure: time, fuel, rounds, axis, `{objective}` spoken as pressure
+- Never write "the crew must decide" — the player decides
+- No "Objective:" label
+
+### Choice labels
+- Imperative mood, verb first, soldier vocabulary, max ~10 words
+- Good: "HE the position and push through."
+- Bad: "Engage the enemy position to secure the route for the column."
+
+### Atmosphere (one-liner)
+- One sensory observation; specific and physical
+- Good: "Cordite and hot oil share the fighting compartment."
+- Bad: "The weight of the mission hung over the crew."
+
+### NPC `presenceNote`
+- One physical tell: clothing, posture, hands, eyes, one object
+- Good: "Collar tabs worn down to bare thread."
+- Bad: "An experienced, weary, but resolute officer."
+
+## Target register examples
+
+| Good | Why |
+| --- | --- |
+| "barrel level with your belt line" | Physics, not heroics |
+| "A sharp chemical smell — someone loaded something mean." | One sense + dry consequence |
+| "Brass jammed in the breech — the tank holds its breath." | Consequence, not significance |
+| "hundred-twenty-eight millimeter reasons to find another route" | Dark humor through understatement |
+| "His boots are cleaner than the road deserves." | NPC one physical tell |

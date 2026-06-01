@@ -621,7 +621,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     kind: "human_moment",
     atmosphere: "A church bell still works. That's either faith or defiance.",
     narrative:
-      "{approach} {crowd} at {place} — the bell rings once in a ruined town. in {light}.\n\nInvestigate, silence it, or leave the ghosts alone.",
+      "{approach} {crowd} at {place} — the bell rings once in a ruined town under {light}.\n\nInvestigate, silence it, or leave the ghosts alone.",
     choices: [
       {
         id: "look",
@@ -968,7 +968,7 @@ export const WAVE19_EVENTS: Record<string, RuntimeEvent> = {
     kind: "briefing",
     atmosphere: "Columns staged on three horizons — smoke that will not declare itself.",
     narrative:
-      "{approach} {crowd} at {place} — this is the corridor. Hold speed, hold intervals, do not stop for souvenirs. in {light}.\n\n{objective} — then someone goes home if the math holds.",
+      "{approach} {crowd} at {place} — this is the corridor. Hold speed, hold intervals, do not stop for souvenirs under {light}.\n\n{objective} — then someone goes home if the math holds.",
     quote: '{ldr}: "Last grid on the roster. Move like it."',
     preChoiceNpc: {
       speaker: "{briefer}",

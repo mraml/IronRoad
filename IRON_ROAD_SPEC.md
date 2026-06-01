@@ -769,11 +769,13 @@ Iron Road is **text-forward**. Prose is authored in **STAR** order (Situation �
 
 **Situation cadence (Wave 36):** Pool Situation ¶1 must pass `validateSituationCadence` — no trailing `{weather}` dumps and no bulk `{approach} At {place},` openers. Curated maps and wave pool sources were hand-rewoven inline; `situationCadenceInventory.test.ts` hard-fails regressions on `GENERIC_POOL` + tier-2 IDs. Prose-only at catalog load — no `SAVE_VERSION` bump.
 
+**Situation grammar (Wave 37):** Pool Situation ¶1 must also pass `validateSituationGrammar` — no dangling `. in {light}.` fragments and no duplicate `{place}` tails (patterns left by the Wave 36 bulk weave). 77 beats fixed across 7 files; `inlineWeaveSituation` now strips a trailing period from the body before applying continuation weave patterns so the issue cannot recur at runtime.
+
 **Area entry (Wave 34):** Sector-entry slide shares the day's `{approach}` from the location profile. `{briefer}` speaks a sharp sector order via `brieferLine` (no second physical intro — framing slide already introduced the officer). First pool event of the day uses a lighter continuation opener, not the full approach paragraph.
 
 **Pool Task prose (Wave 35):** Pool STAR Task ¶2 weaves `{objective}` as spoken pressure — never `Objective:` metadata labels. Enforced via `validatePoolTaskProse` on `GENERIC_POOL` + tier-2 IDs.
 
-**Banned filler:** No generic padding such as _"The column holds while the road decides"_, _"The crew waits on what you do next"_, or _"the road asks for the real commitment"_ — use scene-specific pressure with grounding tokens instead.
+**Banned filler:** No generic padding such as _"The column holds while the road decides"_, _"The crew waits on what you do next"_, or _"the road asks for the real commitment"_ — use scene-specific pressure with grounding tokens instead. See [`CONTENT_STYLE_GUIDE.md`](CONTENT_STYLE_GUIDE.md) for the full vocabulary blacklist, structural anti-patterns (significance inflation, trailing -ing clauses, rule of three, em-dash overuse), and field-specific authoring rules.
 
 **NPC briefing rule (Wave 27):** Mission bookends and interactive `briefing_*` events read as **one officer briefing the crew** — not stacked metadata.
 

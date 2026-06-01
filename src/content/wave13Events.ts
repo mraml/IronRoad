@@ -79,7 +79,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "historical_anchor",
     atmosphere: "The end feels like a sprint and a wake.",
     narrative:
-      "{approach} final push — {objective}. Berlin direction on every map. Everyone tired. Nobody slow. at {place} — {weather} catches {place} in {light}.\n\nLast mistakes hurt like first ones.",
+      "{approach} final push — {objective}. Berlin direction on every map. Everyone tired. Nobody slow. {weather} catches {place} in {light}.\n\nLast mistakes hurt like first ones.",
     quote: '{cmd}: "Finish it clean. Survive the peace too."',
     useDice: true,
     choices: [
@@ -193,7 +193,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "historical_anchor",
     atmosphere: "River cold. Engineers colder. The Roer waits.",
     narrative:
-      "{approach} {crowd} at {place} — roer crossing — {objective} after engineers tape the nightmare. in {light}.\n\nBridge or ford, both hate you.",
+      "{approach} {crowd} at {place} — roer crossing — {objective} after engineers tape the nightmare under {light}.\n\nBridge or ford, both hate you.",
     quote: '{drv}: "Water kills tanks faster than Panthers."',
     useDice: true,
     choices: [
@@ -627,7 +627,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "human_moment",
     atmosphere: "Metal on twine. Names that outlived the men.",
     narrative:
-      "{approach} {crowd} at {place} — dog tags on a fence post — collection or memorial, you can't tell. in {light}.\n\nThe faithful one reaches. The cynic looks away.",
+      "{approach} {crowd} at {place} — dog tags on a fence post — collection or memorial, you can't tell under {light}.\n\nThe faithful one reaches. The cynic looks away.",
     choices: [
       {
         id: "return",
@@ -795,7 +795,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "infantry_combat",
     atmosphere: "Concrete grins with embrasures. The war built this to hate you.",
     narrative:
-      "{approach} {crowd} at {place} — pillbox on the ridge — MG and maybe a Panzerfaust. Your HE is the argument. in {light}.\n\nThe crew knows the vocabulary.",
+      "{approach} {crowd} at {place} — pillbox on the ridge — MG and maybe a Panzerfaust. Your HE is the argument under {light}.\n\nThe crew knows the vocabulary.",
     useDice: true,
     choices: [
       {
@@ -868,7 +868,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "offensive_assault",
     atmosphere: "River mist and orders that sound like prayers.",
     narrative:
-      "{approach} {crowd} at {place} — push to the river line — infantry on your decks, arty behind, fear everywhere. at {place} in {light}.\n\nThe objective is close enough to taste and far enough to kill.",
+      "{approach} {crowd} at {place} — push to the river line — infantry on your decks, arty behind, fear everywhere under {light}.\n\nThe objective is close enough to taste and far enough to kill.",
     useDice: true,
     choices: [
       {
@@ -1175,7 +1175,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "supply",
     atmosphere: "White cross on olive drab — hope in a tin box.",
     narrative:
-      "{approach} {crowd} at {place} — crate of med kits spilled in a ditch — someone else's emergency, your opportunity. in {light}.\n\nTake, share, or report.",
+      "{approach} {crowd} at {place} — crate of med kits spilled in a ditch — someone else's emergency, your opportunity under {light}.\n\nTake, share, or report.",
     choices: [
       {
         id: "take",
@@ -1307,7 +1307,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "travel",
     atmosphere: "Frost climbs the treads. The forest holds its breath and your exhaust.",
     narrative:
-      "{approach} {crowd} at {place} — ardennes cold — trees white with rime, breath that hurts, engines that complain. in {light}.\n\nThe column wants speed. The ice wants a wreck.",
+      "{approach} {crowd} at {place} — ardennes cold — trees white with rime, breath that hurts, engines that complain under {light}.\n\nThe column wants speed. The ice wants a wreck.",
     choices: [
       {
         id: "creep",
@@ -1547,7 +1547,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "French syllables, American rifles, children who learned silence.",
     narrative:
-      "At {place}, {weather} — interpreter with a family on the road — papers, fear, usefulness. at {place}; {light} in the {timeOfDay}.\n\nHelp or hurry.",
+      "At {place}, {weather} — interpreter with a family on the road — papers, fear, usefulness. {light} in the {timeOfDay}.\n\nHelp or hurry.",
     preChoiceNpc: {
       speaker: "Interpreter Dubois",
       line: "They will shoot us at the next checkpoint without someone who speaks your language.",
@@ -1793,7 +1793,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "rest",
     atmosphere: "Stripes discussed like weather — inevitable, uneven.",
     narrative:
-      "{approach} {crowd} at {place} — promotion talk — who deserves chevrons, who bought them with luck. in {light}.\n\nPolitics in a hull.",
+      "{approach} {crowd} at {place} — promotion talk — who deserves chevrons, who bought them with luck under {light}.\n\nPolitics in a hull.",
     choices: [
       {
         id: "support",
@@ -1823,7 +1823,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "rest",
     atmosphere: "Weld smoke and jokes that keep hands steady.",
     narrative:
-      "{approach} {crowd} at {place} — track repair with humor — dark jokes, sparks, the crew pretending this is normal work. in {light}.\n\nLaugh or snap.",
+      "{approach} {crowd} at {place} — track repair with humor — dark jokes, sparks, the crew pretending this is normal work under {light}.\n\nLaugh or snap.",
     choices: [
       {
         id: "joke",

@@ -28,12 +28,12 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   gen_travel_convoy_pass: {
     atmosphere: "Dust that tastes like someone else's hurry.",
     narrative:
-      "{approach} {crowd} at {place} — a convoy passes nose to tail — trucks, guns, men who won't look at you. in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Merge, hold, or let them eat the road while you count fuel.",
+      "{approach} {crowd} at {place} — a convoy passes nose to tail — trucks, guns, men who won't look at you under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Merge, hold, or let them eat the road while you count fuel.",
   },
   gen_travel_bogged_soft: {
     atmosphere: "Mud pulls at treads with a wet, patient grip.",
     narrative:
-      "{approach} {crowd} at {place} — soft ground ahead — the column bunches because spreading out means sinking alone. in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Winch, bypass, or accept the delay before dark finds you.",
+      "{approach} {crowd} at {place} — soft ground ahead — the column bunches because spreading out means sinking alone under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Winch, bypass, or accept the delay before dark finds you.",
   },
   gen_travel_crossroads_smoke: {
     atmosphere: "Smoke drifts across the crossroads without wind to explain it.",
@@ -52,7 +52,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   gen_officer_roadblock: {
     narrative:
-      "{approach} {crowd} at {place} — a staff car blocks the center line. Clean boots, clipboard, time treated like yours is cheaper. in {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Comply, bypass, or let the main gun do the talking — the crew watches how you choose.",
+      "{approach} {crowd} at {place} — a staff car blocks the center line. Clean boots, clipboard, time treated like yours is cheaper under {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Comply, bypass, or let the main gun do the talking — the crew watches how you choose.",
     stakesNote:
       "Staff roadblock — paperwork, ditch, or turret stare; each costs something different.",
   },
@@ -79,7 +79,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   gen_travel_smoke_column: {
     atmosphere: "A smoke column rises where the map shows nothing worth burning.",
     narrative:
-      "{approach} {crowd} at {place} — smoke on the horizon — fight, accident, or invitation to ambush on a road you need. in {light}.\n\n{cmd} watches the trace. {objective} — Investigate, mask movement, or steer clear and leave the question open.",
+      "{approach} {crowd} at {place} — smoke on the horizon — fight, accident, or invitation to ambush on a road you need under {light}.\n\n{cmd} watches the trace. {objective} — Investigate, mask movement, or steer clear and leave the question open.",
   },
   gen_travel_frozen_bridge: {
     atmosphere: "Ice skins the planks — each tread a small gamble.",
@@ -89,7 +89,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   gen_travel_slit_trench: {
     atmosphere: "Fresh shovel work smells like wet clay and hurry.",
     narrative:
-      "{approach} slit trenches cut the verge — recent, empty for now, not for long. at {place} — {weather} catches {place} in {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Avoid the ditch line, overwatch it, or assume someone watches back.",
+      "{approach} slit trenches cut the verge — recent, empty for now, not for long. {weather} catches {place} in {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Avoid the ditch line, overwatch it, or assume someone watches back.",
   },
   gen_supply_ammo_crate: {
     atmosphere: "Oil and brass — a crate that could save the next fight.",
@@ -123,11 +123,11 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   gen_travel_mud_supply: {
     narrative:
-      "{approach} {crowd} at {place} — supply trucks sunk to their axles — rations and fuel stuck with them. in {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Tow, pass, or hand-carry; hunger downstream does not wait for mud to dry.",
+      "{approach} {crowd} at {place} — supply trucks sunk to their axles — rations and fuel stuck with them under {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Tow, pass, or hand-carry; hunger downstream does not wait for mud to dry.",
   },
   gen_travel_wrong_grid: {
     narrative:
-      "{approach} {crowd} at {place} — artillery falls on a crossroads you need — friendly grid, unfriendly math. in {light}.\n\n{objective} before {timeOfDay} — Cease fire, detour, or run the bracket and pray the next round is not yours.",
+      "{approach} {crowd} at {place} — artillery falls on a crossroads you need — friendly grid, unfriendly math under {light}.\n\n{objective} before {timeOfDay} — Cease fire, detour, or run the bracket and pray the next round is not yours.",
   },
   gen_travel_convoy_halt: {
     narrative:
@@ -157,11 +157,11 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   gen_supply_parts_crate: {
     narrative:
-      "{approach} {crowd} at {place} — knocked-out column left parts — pins, grease, maybe a sprocket that fits. in {light}.\n\nThe column still owes {objective} on schedule. Strip quick, share the grid, or roll past; stopping is always a target.",
+      "{approach} {crowd} at {place} — knocked-out column left parts — pins, grease, maybe a sprocket that fits under {light}.\n\nThe column still owes {objective} on schedule. Strip quick, share the grid, or roll past; stopping is always a target.",
   },
   gen2_travel_orchard_lane: {
     narrative:
-      "{approach} {crowd} at {place} — orchard lane — branches scrape the hull like fingers testing paint on both cheeks. in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Push, trim, or detour; the column behind you will not wait forever.",
+      "{approach} {crowd} at {place} — orchard lane — branches scrape the hull like fingers testing paint on both cheeks under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Push, trim, or detour; the column behind you will not wait forever.",
   },
   gen2_travel_sunken_road: {
     narrative:
@@ -169,7 +169,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   gen2_travel_pontoon_queue: {
     narrative:
-      "{approach} {crowd} at {place} — half the battalion waits on the bank while engineers swear at the current. in {light}.\n\nThe column still owes {objective} on schedule. Demand priority, wait, or lend muscle for goodwill and a sooner slot.",
+      "{approach} {crowd} at {place} — half the battalion waits on the bank while engineers swear at the current under {light}.\n\nThe column still owes {objective} on schedule. Demand priority, wait, or lend muscle for goodwill and a sooner slot.",
   },
   gen2_travel_signal_cabin: {
     narrative:
@@ -177,7 +177,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   gen2_travel_cattle_on_road: {
     narrative:
-      "{approach} {crowd} at {place} — herd blocks the trace — farmers watch from a ditch, diplomacy measured in minutes. in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Horn, herd them off, or bypass through soft ground that eats treads.",
+      "{approach} {crowd} at {place} — herd blocks the trace — farmers watch from a ditch, diplomacy measured in minutes under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Horn, herd them off, or bypass through soft ground that eats treads.",
   },
   gen2_travel_demolished_church: {
     narrative:
@@ -189,7 +189,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   gen2_supply_river_ford: {
     narrative:
-      "{approach} {crowd} at {place} — river ford marked doubtful — water brown, bottom unknown, bank soft under tread. in {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Probe, wait for engineers, or risk the wet lane and save an hour.",
+      "{approach} {crowd} at {place} — river ford marked doubtful — water brown, bottom unknown, bank soft under tread under {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Probe, wait for engineers, or risk the wet lane and save an hour.",
   },
   gen2_supply_wire_roll: {
     narrative:
@@ -197,7 +197,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   gen2_supply_oil_drum: {
     narrative:
-      "At {place}, {weather} — oil drums by a knocked-out truck — lubricant, fuel, maybe water if you are desperate. at {place}; {light} in the {timeOfDay}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Top off, share coords, or leave them for crews behind you.",
+      "At {place}, {weather} — oil drums by a knocked-out truck — lubricant, fuel, maybe water if you are desperate. {light} in the {timeOfDay}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Top off, share coords, or leave them for crews behind you.",
   },
   gen2_supply_field_phone: {
     narrative:
@@ -209,7 +209,7 @@ export const CURATED_TRAVEL_SUPPLY_PROSE: Record<string, TravelSupplyOverride> =
   },
   w19_t2_travel_wire: {
     narrative:
-      "{approach} {crowd} at {place} — second-pass wire — concertina new enough to gleam under moonlight on the trace. in {light}.\n\n{objective} before {timeOfDay} — Probe the gap, part it under tread, or wide detour into ground that may be mined.",
+      "{approach} {crowd} at {place} — second-pass wire — concertina new enough to gleam under moonlight on the trace under {light}.\n\n{objective} before {timeOfDay} — Probe the gap, part it under tread, or wide detour into ground that may be mined.",
   },
   w19_t2_supply_oil: {
     narrative:

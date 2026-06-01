@@ -189,7 +189,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "travel",
     atmosphere: "Bell tower rubble. Stained glass in the mud.",
     narrative:
-      "{approach} {crowd} at {place} — demolished church — good overwatch, bad optics. Route to {objective} cuts through the nave. in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — sacred ground, tactical ground.",
+      "{approach} {crowd} at {place} — demolished church — good overwatch, bad optics. Route to {objective} cuts through the nave under {light}.\n\n{cmd} keeps the sector on the clock. {objective} — sacred ground, tactical ground.",
     choices: [
       {
         id: "through",
@@ -294,7 +294,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "supply",
     atmosphere: "Concertina gleams like a cruel necklace.",
     narrative:
-      "{approach} wire roll found on a abandoned truck. Could brace a night position for {objective}. at {place} — {weather} catches {place} in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — weight you do not need versus sleep you do.",
+      "{approach} wire roll found on a abandoned truck. Could brace a night position for {objective}. {weather} catches {place} in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — weight you do not need versus sleep you do.",
     choices: [
       {
         id: "take",
@@ -363,7 +363,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "supply",
     atmosphere: "Crank phone on a splintered post. Line still hums.",
     narrative:
-      "{approach} {crowd} at {place} — field phone at a crossroads — someone might still answer. {objective} might get clearer. in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — every ring is a beacon.",
+      "{approach} {crowd} at {place} — field phone at a crossroads — someone might still answer. {objective} might get clearer under {light}.\n\n{cmd} keeps the sector on the clock. {objective} — every ring is a beacon.",
     choices: [
       {
         id: "call",
@@ -396,7 +396,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "supply",
     atmosphere: "Wooden crosses in a row. Someone else's handwriting.",
     narrative:
-      "{approach} {crowd} at {place} — grave markers stacked by a ditch — lumber for a bridge or respect for the dead. at {place} in {light}.\n\n{objective} will not wait for philosophy.",
+      "{approach} {crowd} at {place} — grave markers stacked by a ditch — lumber for a bridge or respect for the dead under {light}.\n\n{objective} will not wait for philosophy.",
     choices: [
       {
         id: "respect",
@@ -555,7 +555,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "Brass and dust. Music where shells should be.",
     narrative:
-      "At {place}, {weather} — regimental band in a barn — playing for nobody, waiting for {objective} to matter. at {place}; {light} in the {timeOfDay}.\n\n{cmd} keeps the sector on the clock. {objective} — beauty feels indecent.",
+      "At {place}, {weather} — regimental band in a barn — playing for nobody, waiting for {objective} to matter. {light} in the {timeOfDay}.\n\n{cmd} keeps the sector on the clock. {objective} — beauty feels indecent.",
     preChoiceNpc: {
       speaker: "Bandmaster Ellis",
       line: "We play so men remember they are men. You want a tune or silence?",
@@ -595,7 +595,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "Clipboard, cigar, zero sympathy.",
     narrative:
-      "{approach} {crowd} at {place} — quartermaster tent — grumpy, precise, allergic to excuses. in {light}.\n\n{objective} needs supplies he may not have.",
+      "{approach} {crowd} at {place} — quartermaster tent — grumpy, precise, allergic to excuses under {light}.\n\n{objective} needs supplies he may not have.",
     preChoiceNpc: {
       speaker: "QM Sgt. Pike",
       line: "You want miracles or you want what's on the manifest?",
@@ -727,7 +727,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "Oven still warm in a roofless house.",
     narrative:
-      "{approach} {crowd} at {place} — baker woman — bread for cigarettes. {objective} smells like hunger. in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — charity or trade.",
+      "{approach} {crowd} at {place} — baker woman — bread for cigarettes. {objective} smells like hunger under {light}.\n\n{cmd} keeps the sector on the clock. {objective} — charity or trade.",
     preChoiceNpc: {
       speaker: "Madame Laurent",
       line: "Bread for your boys. Price is kindness or smokes.",
@@ -813,7 +813,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "Tea in a tin mug. Steam in cold air.",
     narrative:
-      "{approach} {crowd} at {place} — chaplain with a kettle — offers tea before {objective}. in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — religion optional. Warmth mandatory.",
+      "{approach} {crowd} at {place} — chaplain with a kettle — offers tea before {objective} under {light}.\n\n{cmd} keeps the sector on the clock. {objective} — religion optional. Warmth mandatory.",
     preChoiceNpc: {
       speaker: "Padre Walsh",
       line: "Tea first. Prayers if you want them. No invoice either way.",
@@ -856,7 +856,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "Mail sacks and rubber stamps. Names become paperwork.",
     narrative:
-      "{approach} {crowd} at {place} — mail clerk — letters for the living, tags for the dead. in {light}.\n\n{objective} can wait five minutes for humanity.",
+      "{approach} {crowd} at {place} — mail clerk — letters for the living, tags for the dead under {light}.\n\n{objective} can wait five minutes for humanity.",
     preChoiceNpc: { speaker: "Pvt. Mailer", line: "You want outbound, inbound, or bad news?" },
     choices: [
       {
@@ -1170,7 +1170,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "infantry_combat",
     atmosphere: "Cellar grate rattles. Grenade hunger below.",
     narrative:
-      "{approach} {crowd} at {place} — cellar fight — grenades and echoes underfoot. in {light}.\n\n{objective} before {timeOfDay} — clear the hole for the column or seal it and move on.",
+      "{approach} {crowd} at {place} — cellar fight — grenades and echoes underfoot under {light}.\n\n{objective} before {timeOfDay} — clear the hole for the column or seal it and move on.",
     useDice: true,
     choices: [
       {
@@ -1247,7 +1247,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "defensive_stand",
     atmosphere: "Reverse-slope 88. You see muzzle flash before the gun.",
     narrative:
-      "{approach} {crowd} at {place} — hidden 88 — reverse slope. {tank} must survive the first kiss. in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — smoke, hull-down, or shoot first.",
+      "{approach} {crowd} at {place} — hidden 88 — reverse slope. {tank} must survive the first kiss under {light}.\n\n{cmd} keeps the sector on the clock. {objective} — smoke, hull-down, or shoot first.",
     useDice: true,
     stakes: "elevated",
     stakesNote: "First hit decides if you keep treads.",
@@ -1397,7 +1397,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "offensive_assault",
     atmosphere: "Barn doors open like a mouth.",
     narrative:
-      "{approach} {crowd} at {place} — barn assault — defenders inside. {objective} needs the farm clear. in {light}.\n\n{cmd} keeps the sector on the clock. {objective} — breaching choices.",
+      "{approach} {crowd} at {place} — barn assault — defenders inside. {objective} needs the farm clear under {light}.\n\n{cmd} keeps the sector on the clock. {objective} — breaching choices.",
     useDice: true,
     choices: [
       {
@@ -1590,7 +1590,7 @@ export const WAVE16_EVENTS: Record<string, RuntimeEvent> = {
     kind: "elite_encounter",
     atmosphere: "Green optics. Heavy treads. Night belongs to cats.",
     narrative:
-      "At {place}, {weather} — tiger I at night — eyes that see heat you do not have. at {place}; {light} in the {timeOfDay}.\n\n{objective} can wait one minute for survival.",
+      "At {place}, {weather} — tiger I at night — eyes that see heat you do not have. {light} in the {timeOfDay}.\n\n{objective} can wait one minute for survival.",
     useDice: true,
     enemy: { idealAmmo: "AP", combatMod: -2, label: "Tiger I (night)" },
     stakes: "critical",

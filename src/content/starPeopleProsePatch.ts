@@ -28,12 +28,12 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   gen_injury_scar: {
     atmosphere: "Fresh bandage bulk under a jacket sleeve — new geometry on an old arm.",
     narrative:
-      "{approach} {crowd} at {place} — the asst driver flexes his hand and winces without meaning to. Everyone pretends not to notice. Everyone notices. in {light}.\n\nScars become stories or secrets. How you handle this one sets the tone in the hull.",
+      "{approach} {crowd} at {place} — the asst driver flexes his hand and winces without meaning to. Everyone pretends not to notice. Everyone notices under {light}.\n\nScars become stories or secrets. How you handle this one sets the tone in the hull.",
   },
   npc_local_kids: {
     atmosphere: "Small hands wave from a doorway — too eager to be afraid yet.",
     narrative:
-      "{approach} {crowd} at {place} — two kids peek around a shattered gate. One waves. The other holds bread like a treasure. at {place} in {light}.\n\nCivilians on the trace are never neutral. What the crew does here follows you to the next grid.",
+      "{approach} {crowd} at {place} — two kids peek around a shattered gate. One waves. The other holds bread like a treasure under {light}.\n\nCivilians on the trace are never neutral. What the crew does here follows you to the next grid.",
   },
   npc_officer_orders: {
     atmosphere: "Staff tabs on a collar that has not seen the front this week.",
@@ -43,7 +43,7 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   npc_replacement_depot: {
     atmosphere: "New faces in old helmets — men who smell like train stations.",
     narrative:
-      "{approach} {crowd} at {place} — the depot is mud, paperwork, and boys trying to look older than their last meal. in {light}.\n\nReplacements watch how veterans talk. One word from {cmd} tells them what kind of crew they joined.",
+      "{approach} {crowd} at {place} — the depot is mud, paperwork, and boys trying to look older than their last meal under {light}.\n\nReplacements watch how veterans talk. One word from {cmd} tells them what kind of crew they joined.",
   },
   npc_other_crew: {
     atmosphere: "Another Sherman idling — paint scraped to bare metal on the cheek.",
@@ -63,7 +63,7 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   npc_prisoner_moment: {
     atmosphere: "Empty hands held high — breath fogging in short white bursts.",
     narrative:
-      "{approach} {crowd} at {place} — the German soldier is barely older than your loader. His helmet is gone and his eyes track every hatch noise. in {light}.\n\nPrisoners are policy and conscience at once. The crew waits on {cmd}'s voice.",
+      "{approach} {crowd} at {place} — the German soldier is barely older than your loader. His helmet is gone and his eyes track every hatch noise under {light}.\n\nPrisoners are policy and conscience at once. The crew waits on {cmd}'s voice.",
   },
   npc_padre_field: {
     atmosphere: "Collar dark with road dust — boots laced even anyway.",
@@ -77,7 +77,7 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   },
   foot_lines: {
     narrative:
-      "{approach} {crowd} at {place} — a jeep passes at unsafe speed. Someone throws a canteen without stopping — charity at velocity. in {light}.\n\nWater is scarce and directions scarcer. Share the swallow or chase the dust while you still can.",
+      "{approach} {crowd} at {place} — a jeep passes at unsafe speed. Someone throws a canteen without stopping — charity at velocity under {light}.\n\nWater is scarce and directions scarcer. Share the swallow or chase the dust while you still can.",
   },
   foot_gate: {
     narrative:
@@ -93,7 +93,7 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   },
   foot_dog: {
     narrative:
-      "{approach} {crowd} at {place} — a dog follows at distance — ribs showing, tail uncertain. It thinks you might be food or family. in {light}.\n\nSmall mercies cost nothing and sometimes cost everything. Shoo it or share what you cannot spare.",
+      "{approach} {crowd} at {place} — a dog follows at distance — ribs showing, tail uncertain. It thinks you might be food or family under {light}.\n\nSmall mercies cost nothing and sometimes cost everything. Shoo it or share what you cannot spare.",
   },
   social_drunk: {
     atmosphere: "Cheap liquor and cheaper laughter — courage in a canteen cup.",
@@ -103,12 +103,12 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   social_found_item: {
     atmosphere: "Metal glint in mud — not a mine, something smaller and older.",
     narrative:
-      "{approach} {crowd} at {place} — the loader holds up a pocket watch that stopped at 3:17. Nobody claims it. Everybody knows what that means. in {light}.\n\nFound things become charms or ghosts. Decide before superstition decides for the crew.",
+      "{approach} {crowd} at {place} — the loader holds up a pocket watch that stopped at 3:17. Nobody claims it. Everybody knows what that means under {light}.\n\nFound things become charms or ghosts. Decide before superstition decides for the crew.",
   },
   social_new_arrival: {
     atmosphere: "A replacement who still says sir like he means it.",
     narrative:
-      "At {place}, {weather} — fresh bars of soap in his kit and questions he is too smart to ask out loud. at {place}; {light} in the {timeOfDay}.\n\nNew men watch veterans for cues. One evening sets whether he becomes crew or cargo.",
+      "At {place}, {weather} — fresh bars of soap in his kit and questions he is too smart to ask out loud. {light} in the {timeOfDay}.\n\nNew men watch veterans for cues. One evening sets whether he becomes crew or cargo.",
   },
   social_dog_returns: {
     atmosphere: "Paws on steel — a whine the intercom cannot drown.",
@@ -141,7 +141,7 @@ const CURATED_PEOPLE_PROSE: Record<string, PeopleProseOverride> = {
   w19_t2_npc_dentist: {
     atmosphere: "Drill hand on a canteen cup — civilian trade pressed into uniform.",
     narrative:
-      "{approach} {crowd} at {place} — a captured dentist turned aid station clerk offers to look at teeth and nerves alike. in {light}.\n\nPain makes cowards of good soldiers. Sit in the chair or keep your jaw clenched.",
+      "{approach} {crowd} at {place} — a captured dentist turned aid station clerk offers to look at teeth and nerves alike under {light}.\n\nPain makes cowards of good soldiers. Sit in the chair or keep your jaw clenched.",
     preChoiceNpc: {
       speaker: "Dr. Weiss",
       line: "Open wide. I fix what I can. The rest we both pretend is fine.",

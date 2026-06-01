@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ENVIRONMENT_SEASONS } from "../engine/campaignCalendar";
 import { DEPTH_REQUIRED_KINDS } from "../engine/encounterFlow";
 import type { SeasonPhase } from "../engine/types";
+import { BANNED_PROSE_FRAGMENTS } from "./groundingProse";
 import { EVENT_CATALOG } from "./eventsCatalog";
 import { ANCHOR_IDS } from "./pools";
 import {
@@ -99,6 +100,19 @@ describe("catalogProseLint", () => {
       if (!ev || !DEPTH_REQUIRED_KINDS.includes(ev.kind)) continue;
       const n = ev.choices.length;
       if (n < 3 || n > 4) violations.push(`${id}: ${n} choices`);
+    }
+    expect(violations, violations.join("\n")).toEqual([]);
+  });
+
+  it("catalog prose has no banned significance-inflation fragments (Content Style Guide)", () => {
+    const violations: string[] = [];
+    for (const ev of Object.values(EVENT_CATALOG)) {
+      const prose = proseFields(ev);
+      for (const frag of BANNED_PROSE_FRAGMENTS) {
+        if (prose.toLowerCase().includes(frag.toLowerCase())) {
+          violations.push(`${ev.id}: banned fragment "${frag}"`);
+        }
+      }
     }
     expect(violations, violations.join("\n")).toEqual([]);
   });

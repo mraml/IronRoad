@@ -117,7 +117,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "elite_encounter",
     atmosphere: "A hunting blind made of eighty tons. The Jagdpanther does not hurry.",
     narrative:
-      "{approach} {crowd} at {place} — jagdpanther — hull-down in a sunken lane. Long 88. No turret to shoot off. in {light}.\n\nYou find the angle or the angle finds you.",
+      "{approach} {crowd} at {place} — jagdpanther — hull-down in a sunken lane. Long 88. No turret to shoot off under {light}.\n\nYou find the angle or the angle finds you.",
     useDice: true,
     enemy: { idealAmmo: "AP", combatMod: -2, label: "Jagdpanther" },
     choices: [
@@ -158,7 +158,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "elite_encounter",
     atmosphere: "Stone barn. Loop-holed walls. The farm fights harder than the field.",
     narrative:
-      "{approach} {crowd} at {place} — fortified farm — MG upstairs, AT in the cellar, {objective} beyond the yard. at {place} in {light}.\n\nClear it or bypass and leave a throat behind you.",
+      "{approach} {crowd} at {place} — fortified farm — MG upstairs, AT in the cellar, {objective} beyond the yard under {light}.\n\nClear it or bypass and leave a throat behind you.",
     useDice: true,
     enemy: { idealAmmo: "HE", combatMod: -1, label: "Farm strongpoint" },
     choices: [
@@ -433,7 +433,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "travel",
     atmosphere: "Supply trucks sunk to their axles. The road is a suggestion.",
     narrative:
-      "{approach} {crowd} at {place} — mud-choked supply point — rations stuck, fuel stuck, tempers not stuck enough. in {light}.\n\nHelp them or pass and remember hunger later.",
+      "{approach} {crowd} at {place} — mud-choked supply point — rations stuck, fuel stuck, tempers not stuck enough under {light}.\n\nHelp them or pass and remember hunger later.",
     choices: [
       {
         id: "tow",
@@ -470,7 +470,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     atmosphere:
       "Artillery falls where the map says friendly. Some clerk's mistake is your problem.",
     narrative:
-      "{approach} {crowd} at {place} — wrong-grid artillery — shells landing on a crossroads you need. in {light}.\n\nStop, shout, pray the next round isn't yours.",
+      "{approach} {crowd} at {place} — wrong-grid artillery — shells landing on a crossroads you need under {light}.\n\nStop, shout, pray the next round isn't yours.",
     useDice: true,
     choices: [
       {
@@ -617,7 +617,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "human_moment",
     atmosphere: "Cellar door open. Eyes in the dark. War upstairs, fear downstairs.",
     narrative:
-      "{approach} {crowd} at {place} — civilian cellar — family, bread smell, a child who won't stop staring at your gun. in {light}.\n\nHelp, move on, or call MP.",
+      "{approach} {crowd} at {place} — civilian cellar — family, bread smell, a child who won't stop staring at your gun under {light}.\n\nHelp, move on, or call MP.",
     choices: [
       {
         id: "rations",
@@ -650,7 +650,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "human_moment",
     atmosphere: "Wrong patch on the right road. Confusion kills faster than malice.",
     narrative:
-      "{approach} {crowd} at {place} — wrong unit on the road — uniforms similar, accents not, everyone twitchy. in {light}.\n\nChallenge or pass and hope.",
+      "{approach} {crowd} at {place} — wrong unit on the road — uniforms similar, accents not, everyone twitchy under {light}.\n\nChallenge or pass and hope.",
     choices: [
       {
         id: "challenge",
@@ -721,7 +721,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "npc_conversation",
     atmosphere: "Men walking toward captivity. The war leaves the body before the mind.",
     narrative:
-      "{approach} {crowd} at {place} — surrender column crossing your path — exhausted, orderly, unreal. at {place} in {light}.\n\nEscort, pass, or search.",
+      "{approach} {crowd} at {place} — surrender column crossing your path — exhausted, orderly, unreal under {light}.\n\nEscort, pass, or search.",
     preChoiceNpc: {
       speaker: "German NCO (English)",
       line: "We march to your lines. No fight left. Please — no accidents.",
@@ -798,7 +798,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "tank_combat",
     atmosphere: "Eighty-eight as roadblock. The gun that learned every role.",
     narrative:
-      "{approach} {crowd} at {place} — flak 88 on the road — depressed muzzle, confident crew. in {light}.\n\nSuppress, flank, or eat the first round.",
+      "{approach} {crowd} at {place} — flak 88 on the road — depressed muzzle, confident crew under {light}.\n\nSuppress, flank, or eat the first round.",
     useDice: true,
     enemy: { idealAmmo: "HE", combatMod: -1, label: "Flak 88" },
     choices: [
@@ -839,7 +839,7 @@ export const WAVE18_EVENTS: Record<string, RuntimeEvent> = {
     kind: "infantry_combat",
     atmosphere: "Friendly arty falling short. Infantry pinned. Radios hot.",
     narrative:
-      "{approach} {crowd} at {place} — artillery mistake on your own infantry — shells short, men screaming on the net. at {place} in {light}.\n\nStop the fire, move, or pray.",
+      "{approach} {crowd} at {place} — artillery mistake on your own infantry — shells short, men screaming on the net under {light}.\n\nStop the fire, move, or pray.",
     useDice: true,
     choices: [
       {

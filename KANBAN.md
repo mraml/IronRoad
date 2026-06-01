@@ -482,17 +482,19 @@
 
 ## Roadmap
 
-| Wave | Status | Focus                                               |
-| ---- | ------ | --------------------------------------------------- |
-| 28   | Done   | Auto encounter depth STAR templates                 |
-| 29   | Done   | Stance step + combat turn loop + `stanceOptions.ts` |
-| 30   | Done   | All `useDice` kinds + UI + SAVE_VERSION 6           |
-| 31   | Done   | Label pools + retire generic depth on dice events   |
-| 32   | Done   | Per-day grounding tokens + STAR audit               |
-| 33   | Done   | Curated grounding prose — natural token weaving     |
-| 34   | Done   | Area entry NPC voice + day-location continuity      |
-| 35   | Done   | Pool prose polish — purge Objective: boilerplate    |
-| 36   | Done   | Situation cadence — inline grounding, no bulk weave |
+| Wave | Status | Focus                                                        |
+| ---- | ------ | ------------------------------------------------------------ |
+| 28   | Done   | Auto encounter depth STAR templates                          |
+| 29   | Done   | Stance step + combat turn loop + `stanceOptions.ts`          |
+| 30   | Done   | All `useDice` kinds + UI + SAVE_VERSION 6                    |
+| 31   | Done   | Label pools + retire generic depth on dice events            |
+| 32   | Done   | Per-day grounding tokens + STAR audit                        |
+| 33   | Done   | Curated grounding prose — natural token weaving              |
+| 34   | Done   | Area entry NPC voice + day-location continuity               |
+| 35   | Done   | Pool prose polish — purge Objective: boilerplate             |
+| 36   | Done   | Situation cadence — inline grounding, no bulk weave          |
+| CSG  | Done   | Content Style Guide — AI-writing anti-patterns + Cursor rule |
+| 37   | Done   | Situation grammar pass — fix 77 dangling/duplicate beats     |
 
 ---
 
@@ -556,6 +558,26 @@
 - [x] **Curated patches** — inline Situation ¶1 in `starTravelSupplyProsePatch`, `starCombatAnchorsProsePatch`, `starPeopleProsePatch`
 - [x] **Wave pool sources** — Situation ¶1 inline weave in `wave13Events`, `wave16Events`, `wave18Events`, `wave19Events`
 - [x] **`weaveSituationParagraph`** — runtime inline weave when curated prose still fails cadence lint
+
+---
+
+## Done — Content Style Guide (prose quality)
+
+- [x] **`CONTENT_STYLE_GUIDE.md`** — vocabulary blacklist, 8 structural anti-patterns (significance inflation, trailing -ing clauses, rule of three, em-dash overuse, copula evasion, negative parallelism, synonym cycling, promotional tone), positive voice principles, field-specific rules per STAR beat
+- [x] **`.cursor/rules/content-prose-quality.mdc`** — agent rule distilling the guide into hard rules for AI-assisted authoring
+- [x] **`BANNED_PROSE_FRAGMENTS` extension** — 8 significance-inflation phrases; hard-fail in `catalogProseLint.test.ts`
+- [x] **`IRON_ROAD_SPEC.md` §6.1** — cross-reference to style guide
+
+---
+
+## Done — Wave 37 (Situation prose grammar pass)
+
+- [x] **`DANGLING_IN_LIGHT_SUFFIX` + `DUPLICATE_PLACE_TAIL` lint** — new regex exports in `groundingProse.ts`; `isDanglingInLightSuffix`, `isDuplicatePlaceTail`, `passesSituationGrammar`, `validateSituationGrammar`, `inventorySituationGrammarIssues` added
+- [x] **Grammar inventory test** — 4 new tests in `situationCadenceInventory.test.ts` hard-fail regressions on `GENERIC_POOL` + tier-2 IDs; 292 tests total, all green
+- [x] **77 beats fixed** across 7 files (Rule A: `. in {light}.` → ` under {light}.`; Rule B: `. at {place} in {light}.` → ` under {light}.`; Rule C: `. at {place} — {weather} catches…` → `. {weather} catches…`; Rule D: `. at {place}; {light}…` → `. {light}…`)
+- [x] **`inlineWeaveSituation` hardened** — strips trailing period from body before applying continuation weave patterns so the dangling-light issue cannot recur at runtime
+- [x] **`IRON_ROAD_SPEC.md` §6.1** — Wave 37 grammar rule documented
+- [x] Prose-only — no `SAVE_VERSION` bump
 
 ---
 

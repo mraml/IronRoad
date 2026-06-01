@@ -1,6 +1,6 @@
 import type { EventKind, RuntimeEvent } from "../engine/types";
 
-/** Generic filler banned from catalog prose (Wave 32). */
+/** Generic filler and significance-inflation phrases banned from catalog prose (Wave 32 + Content Style Guide). */
 export const BANNED_PROSE_FRAGMENTS: readonly string[] = [
   "The column holds while the road decides.",
   "The crew waits on what you do next.",
@@ -8,6 +8,15 @@ export const BANNED_PROSE_FRAGMENTS: readonly string[] = [
   "the road still wants another answer",
   "Objective: {objective}. The clock on this beat does not stop",
   "decide before the ground decides for you",
+  // Content Style Guide — AI significance-inflation signals
+  "testament to",
+  "underscores the",
+  "pivotal moment",
+  "reflects the broader",
+  "contributing to the",
+  "a reminder of",
+  "serves as a",
+  "stands as a",
 ];
 
 export const GROUNDING_TOKEN =
@@ -22,6 +31,13 @@ export const TRAILING_GROUNDING_SUFFIX =
 
 /** Wave 36 — identical bulk opener on every curated beat. */
 export const BULK_APPROACH_OPENER = /^\{approach\} At \{place\},/;
+
+/** Wave 37 — orphaned `. in {light}.` fragment after a sentence-ending period. */
+export const DANGLING_IN_LIGHT_SUFFIX = /\.\s+in \{light\}\.\s*$/;
+
+/** Wave 37 — redundant ` at {place}` tail when {place} already established by the opener. */
+export const DUPLICATE_PLACE_TAIL =
+  / at \{place\}(?:\s+in \{light\}|\s*;\s*\{light\}|\s*—\s*\{weather\})\s*[^{]*$/;
 
 const GROUNDING_TOKEN_KINDS = [
   "place",
@@ -107,12 +123,27 @@ export function isBulkApproachOpener(situation: string): boolean {
   return BULK_APPROACH_OPENER.test(situation.trim());
 }
 
+export function isDanglingInLightSuffix(situation: string): boolean {
+  return DANGLING_IN_LIGHT_SUFFIX.test(situation.trim());
+}
+
+export function isDuplicatePlaceTail(situation: string): boolean {
+  const trimmed = situation.trim();
+  const count = (trimmed.match(/\{place\}/g) ?? []).length;
+  return count >= 2 && DUPLICATE_PLACE_TAIL.test(trimmed);
+}
+
 export function passesSituationCadence(situation: string): boolean {
   const trimmed = situation.trim();
   if (isMechanicalGroundingSuffix(trimmed)) return false;
   if (isTrailingGroundingSuffix(trimmed)) return false;
   if (isBulkApproachOpener(trimmed)) return false;
   return true;
+}
+
+export function passesSituationGrammar(situation: string): boolean {
+  const trimmed = situation.trim();
+  return !isDanglingInLightSuffix(trimmed) && !isDuplicatePlaceTail(trimmed);
 }
 
 export function stripMechanicalGroundingSuffix(situation: string): string {
@@ -133,7 +164,10 @@ function extractSituationBody(situation: string): string {
 
 function inlineWeaveSituation(body: string, catalogId: string): string {
   const weave = INLINE_WEAVES[stableIndex(catalogId, INLINE_WEAVES.length)]!;
-  return weave(body);
+  // Strip trailing period so patterns that append " under {light}." or " in {light} —"
+  // don't produce the dangling ". under {light}." form.
+  const b = body.endsWith(".") ? body.slice(0, -1) : body;
+  return weave(b);
 }
 
 export function countDistinctGroundingTokens(text: string): number {
@@ -312,6 +346,36 @@ export function inventorySituationCadenceIssues(
     const ev = catalog[id];
     if (!ev) continue;
     const err = validateSituationCadence(ev);
+    if (err) issues.push(err);
+  }
+  return issues;
+}
+
+export function validateSituationGrammar(ev: RuntimeEvent): string | null {
+  if (ev.proseExempt) return null;
+  if (SKIP_GROUNDING_KINDS.has(ev.kind)) return null;
+  if (!POOL_GROUNDING_KINDS.includes(ev.kind)) {
+    if (!ev.id.startsWith("social_") && !ev.id.startsWith("foot_")) return null;
+  }
+  const situation = situationParagraph(ev.narrative);
+  if (isDanglingInLightSuffix(situation)) {
+    return `${ev.id}: Situation has dangling in-light suffix`;
+  }
+  if (isDuplicatePlaceTail(situation)) {
+    return `${ev.id}: Situation has duplicate {place} tail`;
+  }
+  return null;
+}
+
+export function inventorySituationGrammarIssues(
+  catalog: Record<string, RuntimeEvent>,
+  poolIds: readonly string[],
+): string[] {
+  const issues: string[] = [];
+  for (const id of poolIds) {
+    const ev = catalog[id];
+    if (!ev) continue;
+    const err = validateSituationGrammar(ev);
     if (err) issues.push(err);
   }
   return issues;

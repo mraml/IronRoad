@@ -85,7 +85,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen_combat_rocket_barrage: {
     atmosphere: "Air full of smoke trails — math made visible and lethal.",
     narrative:
-      "At {place}, {weather} — rocket barrage saturates the crossroads — nothing precise, everything dangerous to open hatches. at {place}; {light} in the {timeOfDay}.\n\n{objective} before {timeOfDay} — Push through, hold in defilade, or wait out the storm and lose time.",
+      "At {place}, {weather} — rocket barrage saturates the crossroads — nothing precise, everything dangerous to open hatches. {light} in the {timeOfDay}.\n\n{objective} before {timeOfDay} — Push through, hold in defilade, or wait out the storm and lose time.",
   },
   gen2_combat_nashorn: {
     atmosphere: "A house on tracks hiding a gun too big for its shirt.",
@@ -135,7 +135,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen_infantry_cellar: {
     atmosphere: "Cellar grates breathe cold air and rifle smoke.",
     narrative:
-      "{approach} {crowd} at {place} — cellar fighting — infantry below street level, grenades and stubborn rooms between you and the crossroads. in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — HE the entries, dismount and clear, or seal and bypass.",
+      "{approach} {crowd} at {place} — cellar fighting — infantry below street level, grenades and stubborn rooms between you and the crossroads under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — HE the entries, dismount and clear, or seal and bypass.",
   },
   gen_infantry_sniper_drain: {
     atmosphere: "One crack — then silence heavy enough to count heartbeats.",
@@ -195,12 +195,12 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen2_infantry_haystack_sniper: {
     atmosphere: "Haystack too neat — a rifle port cut with patient hands.",
     narrative:
-      "{approach} {crowd} at {place} — haystack sniper on the field edge — camouflage good enough to fool the first pass, not the second. in {light}.\n\n{cmd} keeps one eye on the clock. {objective} — HE the stack, smoke and move, or ignore and pay in crew.",
+      "{approach} {crowd} at {place} — haystack sniper on the field edge — camouflage good enough to fool the first pass, not the second under {light}.\n\n{cmd} keeps one eye on the clock. {objective} — HE the stack, smoke and move, or ignore and pay in crew.",
   },
   gen2_infantry_cellar_grenade: {
     atmosphere: "Grenade blast from below — the street breathes shrapnel.",
     narrative:
-      "{approach} {crowd} at {place} — cellar grenade fight — infantry dropping steel through grates while you block their exit. in {light}.\n\n{cmd} watches the trace. {objective} — Seal the grates, dismount and clear, or pull back before the next bundle falls.",
+      "{approach} {crowd} at {place} — cellar grenade fight — infantry dropping steel through grates while you block their exit under {light}.\n\n{cmd} watches the trace. {objective} — Seal the grates, dismount and clear, or pull back before the next bundle falls.",
   },
   gen2_infantry_hedgerow_lmg: {
     atmosphere: "LMG chatter from a wall you cannot see through.",
@@ -230,17 +230,17 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen_defensive_arty_incoming: {
     atmosphere: "Whistles you learned to hate — steel hunting coordinates.",
     narrative:
-      "{approach} artillery incoming on the halt position — bracket tightening, hatches slamming, prayers informal. at {place} — {weather} catches {place} in {light}.\n\nThe column still owes {objective} on schedule. Displace, dig in, or drive through the bracket and accept the tax.",
+      "{approach} artillery incoming on the halt position — bracket tightening, hatches slamming, prayers informal. {weather} catches {place} in {light}.\n\nThe column still owes {objective} on schedule. Displace, dig in, or drive through the bracket and accept the tax.",
   },
   gen_defensive_hedgerow_ambush: {
     atmosphere: "Hedgerow too quiet — ambush weather in Normandy.",
     narrative:
-      "{approach} hedgerow ambush on the defensive — Faust teams, MG, maybe a Pak in the next field. at {place} — {weather} catches {place} in {light}.\n\n{cmd} watches the trace. {objective} — Smoke, reverse to hull-down, or push through before they consolidate.",
+      "{approach} hedgerow ambush on the defensive — Faust teams, MG, maybe a Pak in the next field. {weather} catches {place} in {light}.\n\n{cmd} watches the trace. {objective} — Smoke, reverse to hull-down, or push through before they consolidate.",
   },
   gen_defensive_night_probe: {
     atmosphere: "Metal on wire — someone testing your perimeter in the dark.",
     narrative:
-      "{approach} {crowd} at {place} — night probe on the line — infantry feeling for gaps, satchel charges maybe, nerves everywhere. in {light}.\n\n{objective} before {timeOfDay} — MG the wire, flare, or hold fire and let them reveal the main push.",
+      "{approach} {crowd} at {place} — night probe on the line — infantry feeling for gaps, satchel charges maybe, nerves everywhere under {light}.\n\n{objective} before {timeOfDay} — MG the wire, flare, or hold fire and let them reveal the main push.",
   },
   gen_defensive_ruhr_line: {
     atmosphere: "Industrial smoke — the Ruhr line smells like coal and cordite.",
@@ -250,7 +250,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen_defensive_roadblock_hold: {
     atmosphere: "Barricade and boots — they mean to make you pay for the road.",
     narrative:
-      "{approach} {crowd} at {place} — roadblock hold — wire, mines, infantry with nothing left to lose between you and {objective}. in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Breach, flank, or wait for engineers while the column stacks behind you.",
+      "{approach} {crowd} at {place} — roadblock hold — wire, mines, infantry with nothing left to lose between you and {objective} under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Breach, flank, or wait for engineers while the column stacks behind you.",
   },
   gen2_defensive_88_reverse: {
     atmosphere: "Eighty-eight reversed into the barn — gun port you didn't see coming.",
@@ -280,7 +280,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen_offensive_smoke_screen: {
     atmosphere: "White phosphorus — a curtain you can taste.",
     narrative:
-      "{approach} smoke screen for the push — visibility gone, friendlies maybe ahead, enemy definitely somewhere. at {place} — {weather} catches {place} in {light}.\n\nThe column still owes {objective} on schedule. Drive blind, hold for clear air, or pop WP and pray the grid is right.",
+      "{approach} smoke screen for the push — visibility gone, friendlies maybe ahead, enemy definitely somewhere. {weather} catches {place} in {light}.\n\nThe column still owes {objective} on schedule. Drive blind, hold for clear air, or pop WP and pray the grid is right.",
   },
   gen_cmd_crossing: {
     atmosphere: "Officer's map — ink lines where blood will go.",
@@ -295,7 +295,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen_offensive_village_clear: {
     atmosphere: "Rubble and rifle cracks — a village that won't surrender quietly.",
     narrative:
-      "{approach} {crowd} at {place} — village clear — room by room, street by street, your gun too big for half the doors. in {light}.\n\nThe column still owes {objective} on schedule. HE the strongpoints, infantry lead, or bypass and leave a problem behind.",
+      "{approach} {crowd} at {place} — village clear — room by room, street by street, your gun too big for half the doors under {light}.\n\nThe column still owes {objective} on schedule. HE the strongpoints, infantry lead, or bypass and leave a problem behind.",
   },
   gen_offensive_bypass: {
     atmosphere: "Main road blocked — side trace full of maybe and mud.",
@@ -305,7 +305,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen_offensive_bypass_town: {
     atmosphere: "Church steeple to your left — orders say do not enter.",
     narrative:
-      "{approach} bypass the town — civilians, snipers, column discipline fighting the shortcut through the square. at {place} — {weather} catches {place} in {light}.\n\nThe column still owes {objective} on schedule. Skirt wide, risk the center, or wait while infantry clears the rooftops.",
+      "{approach} bypass the town — civilians, snipers, column discipline fighting the shortcut through the square. {weather} catches {place} in {light}.\n\nThe column still owes {objective} on schedule. Skirt wide, risk the center, or wait while infantry clears the rooftops.",
   },
   gen_offensive_hill_grab: {
     atmosphere: "High ground — every commander’s favorite word and your hardest climb.",
@@ -341,13 +341,13 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   elite_stug_nest: {
     atmosphere: "Low hull in the hedge — a gun with no turret to kill.",
     narrative:
-      "{approach} {crowd} at {place} — elite StuG nest — hull-down, pre-sighted, infantry tied to its flanks like a pit bull on a chain. in {light}.\n\n{cmd} watches the trace. {objective} — Flank, coordinated HE, or trade AP and accept the counter-shot.",
+      "{approach} {crowd} at {place} — elite StuG nest — hull-down, pre-sighted, infantry tied to its flanks like a pit bull on a chain under {light}.\n\n{cmd} watches the trace. {objective} — Flank, coordinated HE, or trade AP and accept the counter-shot.",
     stakesNote: "StuG nest — casemate gun, infantry screen; flank or pay in bow plate.",
   },
   elite_konkurs_column: {
     atmosphere: "Column smoke — Konkurs or Panzerfaust, close and professional.",
     narrative:
-      "{approach} elite ambush on the column — AT teams in sequence, each lane a separate kill zone. at {place} — {weather} catches {place} in {light}.\n\n{objective} before {timeOfDay} — Break column, smoke, or assault the teams before the third tube fires.",
+      "{approach} elite ambush on the column — AT teams in sequence, each lane a separate kill zone. {weather} catches {place} in {light}.\n\n{objective} before {timeOfDay} — Break column, smoke, or assault the teams before the third tube fires.",
     stakesNote: "Column ambush — sequential AT teams; break formation or bleed.",
   },
   elite_remagen: {
@@ -365,7 +365,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   elite_jagdpanther_hollow: {
     atmosphere: "Hollow ground — sound travels wrong, guns travel faster.",
     narrative:
-      "{approach} {crowd} at {place} — jagdpanther in the hollow — long eighty-eight, low profile, first sight at belly range. in {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Crest slow, smoke the hollow, or dismount scouts before you commit the hull.",
+      "{approach} {crowd} at {place} — jagdpanther in the hollow — long eighty-eight, low profile, first sight at belly range under {light}.\n\n{cmd} keeps one eye on the clock. {objective} — Crest slow, smoke the hollow, or dismount scouts before you commit the hull.",
     stakesNote: "Jagdpanther hollow — defilade gun; cresting without smoke is suicide.",
   },
   elite_farm_strongpoint: {
@@ -389,7 +389,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   gen2_elite_jagdtiger_stub: {
     atmosphere: "Massive casemate fills the lane — a gun that should not exist this close.",
     narrative:
-      "{approach} jagdtiger hull-down at the bend — hundred-twenty-eight millimeter reasons to find another route. at {place} — {weather} catches {place} in {light}.\n\n{objective} before {timeOfDay} — Flank wide, smoke and displace, or accept that frontal is a confession.",
+      "{approach} jagdtiger hull-down at the bend — hundred-twenty-eight millimeter reasons to find another route. {weather} catches {place} in {light}.\n\n{objective} before {timeOfDay} — Flank wide, smoke and displace, or accept that frontal is a confession.",
     stakesNote: "Jagdtiger — frontal engagement is last resort; flank or bypass.",
   },
   gen2_elite_king_tiger_close: {
@@ -423,7 +423,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   anchor_rhine: {
     atmosphere: "River wind — the Rhine smells like mud and final lines.",
     narrative:
-      "{approach} {crowd} at {place} — rhine crossing — engineers, smoke, boats, the far bank already shooting at the first hull. at {place} in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Cross under cover, coordinate with engineers, or hold the near bank until the bridge holds.",
+      "{approach} {crowd} at {place} — rhine crossing — engineers, smoke, boats, the far bank already shooting at the first hull under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Cross under cover, coordinate with engineers, or hold the near bank until the bridge holds.",
   },
   anchor_huertgen: {
     atmosphere: "Wet pine — the Hürtgen Forest keeps what it kills.",
@@ -448,7 +448,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   anchor_seine_crossing: {
     atmosphere: "Seine mud on the ramps — another river, another argument with engineers.",
     narrative:
-      "{approach} {crowd} at {place} — seine crossing — pontoon queue, sniper on the far bluff, Paris glory already behind you. in {light}.\n\n{cmd} watches the trace. {objective} — Cross on schedule, suppress the bluff, or wait for darkness and pay in time.",
+      "{approach} {crowd} at {place} — seine crossing — pontoon queue, sniper on the far bluff, Paris glory already behind you under {light}.\n\n{cmd} watches the trace. {objective} — Cross on schedule, suppress the bluff, or wait for darkness and pay in time.",
   },
   anchor_cologne: {
     atmosphere: "Cathedral spires over smoke — Cologne burns sideways.",
@@ -468,7 +468,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   anchor_remagen_bridge: {
     atmosphere: "Bridge deck vibrating — Ludendorff Bridge still holding by habit.",
     narrative:
-      "{approach} {crowd} at {place} — remagen Bridge — first span across the Rhine intact, Germans trying to drop it while you cross. in {light}.\n\nThe column still owes {objective} on schedule. Rush the bridge, suppress the far bank, or hold near side while engineers reinforce.",
+      "{approach} {crowd} at {place} — remagen Bridge — first span across the Rhine intact, Germans trying to drop it while you cross under {light}.\n\nThe column still owes {objective} on schedule. Rush the bridge, suppress the far bank, or hold near side while engineers reinforce.",
   },
   anchor_ardennes_fog: {
     atmosphere: "Fog and frost — the Ardennes hides armor until it is too close.",
@@ -483,7 +483,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   anchor_liberation_parade: {
     atmosphere: "Flowers on the hull — liberation tastes like tears and exhaust.",
     narrative:
-      "{approach} {crowd} at {place} — liberation parade — town square, flags, children on the fenders, sniper maybe still in the steeple. in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Accept the welcome, screen the rooftops, or roll through and keep {objective} on schedule.",
+      "{approach} {crowd} at {place} — liberation parade — town square, flags, children on the fenders, sniper maybe still in the steeple under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Accept the welcome, screen the rooftops, or roll through and keep {objective} on schedule.",
   },
   anchor_roer_crossing: {
     atmosphere: "Roer dams — water and timing owned by someone upstream.",
@@ -503,7 +503,7 @@ export const CURATED_COMBAT_ANCHORS_PROSE: Record<string, CombatAnchorOverride> 
   anchor_ruhr_pocket: {
     atmosphere: "Pocket smoke — the Ruhr collapses inward like a fist closing.",
     narrative:
-      "{approach} {crowd} at {place} — ruhr pocket — trapped divisions still bite, civilian chaos, columns squeezing the noose tighter. at {place} in {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Seal the gap, push through resistance, or bypass and let the next unit mop up.",
+      "{approach} {crowd} at {place} — ruhr pocket — trapped divisions still bite, civilian chaos, columns squeezing the noose tighter under {light}.\n\n{cmd} reads the sector twice. {objective} before {timeOfDay} — Seal the gap, push through resistance, or bypass and let the next unit mop up.",
   },
   anchor_wesel_assault: {
     atmosphere: "Rhine smoke — Wesel assault begins with airplanes and fear.",
