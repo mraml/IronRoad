@@ -19,6 +19,7 @@ import { patchTravelSupplyProse } from "./starTravelSupplyProsePatch";
 import { patchCombatAnchorsProse } from "./starCombatAnchorsProsePatch";
 import { GENERIC_POOL, GENERIC_POOL_TIER2 } from "./poolKinds";
 import { WAVE14_EVENTS, applyWave14PoolRegistration } from "./wave14Events";
+import { WAVE20_EVENTS, applyWave20PoolRegistration } from "./wave20Events";
 
 /** Authoring-time catalog; cloned + templated at runtime. */
 export const EVENT_CATALOG: Record<string, RuntimeEvent> = {
@@ -3883,6 +3884,8 @@ applyWave18PoolRegistration();
 applyCuratedDepthBatch(EVENT_CATALOG, WAVE18_ANCHOR_CURATED_DEPTH);
 Object.assign(EVENT_CATALOG, WAVE19_EVENTS);
 applyWave19PoolRegistration();
+Object.assign(EVENT_CATALOG, WAVE20_EVENTS);
+applyWave20PoolRegistration();
 patchCatalogEncounterDepth(EVENT_CATALOG);
 
 patchAllPoolEncounterDepth(EVENT_CATALOG, [...GENERIC_POOL, ...GENERIC_POOL_TIER2]);

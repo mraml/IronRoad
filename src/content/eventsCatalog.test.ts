@@ -25,9 +25,9 @@ describe("eventsCatalog", () => {
       RuntimeEventSchema.parse(ev);
     }
     expect(Object.keys(EVENT_CATALOG).length).toBeGreaterThanOrEqual(145);
-    expect(GENERIC_POOL.length).toBeGreaterThanOrEqual(125);
-    expect(GENERIC_POOL_TIER2.length).toBeGreaterThanOrEqual(55);
-    expect(GENERIC_POOL.length + GENERIC_POOL_TIER2.length).toBeGreaterThanOrEqual(180);
+    expect(GENERIC_POOL.length).toBeGreaterThanOrEqual(153);
+    expect(GENERIC_POOL_TIER2.length).toBeGreaterThanOrEqual(67);
+    expect(GENERIC_POOL.length + GENERIC_POOL_TIER2.length).toBeGreaterThanOrEqual(210);
     expect(ANCHOR_IDS.length).toBeGreaterThanOrEqual(20);
     expect(SOCIAL_BEAT_POOL.length).toBeGreaterThanOrEqual(20);
   });

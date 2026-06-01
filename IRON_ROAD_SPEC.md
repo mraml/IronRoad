@@ -130,12 +130,12 @@ A campaign should feel like a **sample** of a large library, not a reshuffle of 
 
 **Shipped pools (Wave 19):** see [`src/content/poolKinds.ts`](src/content/poolKinds.ts) kind buckets, [`src/content/eventsCatalog.ts`](src/content/eventsCatalog.ts) `GENERIC_POOL` + `GENERIC_POOL_TIER2`, [`src/content/wave16Events.ts`](src/content/wave16Events.ts), [`src/content/wave18Events.ts`](src/content/wave18Events.ts), [`src/content/wave19Events.ts`](src/content/wave19Events.ts), [`src/content/pools.ts`](src/content/pools.ts) `ANCHOR_IDS`, `SOCIAL_BEAT_POOL`; mission objectives in [`src/engine/generator.ts`](src/engine/generator.ts).
 
-| Pool                                       | Wave 12 | Wave 13 |  Wave 16 | Wave 19 (shipped) | Long-term |
-| ------------------------------------------ | ------: | ------: | -------: | ----------------: | --------: |
-| `GENERIC_POOL` (Tier-1 procedural fillers) |  **60** | **100** | **100+** |          **125+** |  **100+** |
-| `GENERIC_POOL_TIER2` (second-pass fillers) |       — |       — |  **45+** |           **55+** |   **45+** |
-| Combined procedural library                |  **60** | **100** | **145+** |          **180+** |  **180+** |
-| `ANCHOR_IDS`                               |  **12** |  **18** |   **18** |            **21** | **18–20** |
+| Pool                                       | Wave 12 | Wave 13 |  Wave 16 | Wave 19 (shipped) | Wave 38 (shipped) | Long-term |
+| ------------------------------------------ | ------: | ------: | -------: | ----------------: | ----------------: | --------: |
+| `GENERIC_POOL` (Tier-1 procedural fillers) |  **60** | **100** | **100+** |          **125+** |          **153+** |  **150+** |
+| `GENERIC_POOL_TIER2` (second-pass fillers) |       — |       — |  **45+** |           **55+** |           **67+** |   **65+** |
+| Combined procedural library                |  **60** | **100** | **145+** |          **180+** |          **210+** |  **210+** |
+| `ANCHOR_IDS`                               |  **12** |  **18** |   **18** |            **21** |            **21** | **18–20** |
 | `SOCIAL_BEAT_POOL` (between missions)      |  **12** |  **16** |   **16** |            **21** | **16–20** |
 | Briefing variants                          |   **4** |   **6** |    **6** |             **9** |   **6–8** |
 | Mission objective strings                  |  **12** |  **20** |   **20** |            **20** |    **20** |

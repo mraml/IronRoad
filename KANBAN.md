@@ -495,6 +495,7 @@
 | 36   | Done   | Situation cadence — inline grounding, no bulk weave          |
 | CSG  | Done   | Content Style Guide — AI-writing anti-patterns + Cursor rule |
 | 37   | Done   | Situation grammar pass — fix 77 dangling/duplicate beats     |
+| 38   | Done   | Thin bucket content fill — +38 events (rest/def/off/elite)   |
 
 ---
 
@@ -569,6 +570,18 @@
 - [x] **`IRON_ROAD_SPEC.md` §6.1** — cross-reference to style guide
 
 ---
+
+## Done — Wave 38 (Thin bucket content fill)
+
+- [x] **`wave20Events.ts`** — 38 new authored events: 11 rest (7 T1 + 4 T2), 10 defensive (6 T1 + 4 T2), 10 offensive (6 T1 + 4 T2), 7 elite (4 T1 + 3 T2)
+- [x] **Prose standards** — rest beats: tactile atmosphere, 3–4 role choices, no grounding tokens; combat beats: inline Situation ¶1 with `{approach}` + grounding tokens, `useDice`, `stakes`, `stakesNote`; elite beats: `enemy` metadata with `idealAmmo`/`combatMod`/`label`
+- [x] **Pool registration** — `WAVE20_POOL_KIND_BUCKETS` (T1) + `WAVE20_TIER2_BUCKETS` (T2); `applyWave20PoolRegistration()` wired in `eventsCatalog.ts`
+- [x] **Test assertions updated** — `GENERIC_POOL ≥ 153`, `GENERIC_POOL_TIER2 ≥ 67`, combined `≥ 210`; stale generator tier-2 exhaustion tests updated to reflect larger pool
+- [x] **Pool counts** — Tier-1: rest 14, defensive 14, offensive 14, elite 12 (targets met); Tier-2: rest 5, defensive 8, offensive 8, elite 8
+- [x] 292 tests green; prose lint, cadence + grammar inventory all pass
+- [x] Prose-only — no `SAVE_VERSION` bump
+
+----
 
 ## Done — Wave 37 (Situation prose grammar pass)
 
