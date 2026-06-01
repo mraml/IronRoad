@@ -492,6 +492,7 @@
 | 33   | Done   | Curated grounding prose — natural token weaving     |
 | 34   | Done   | Area entry NPC voice + day-location continuity      |
 | 35   | Done   | Pool prose polish — purge Objective: boilerplate    |
+| 36   | Done   | Situation cadence — inline grounding, no bulk weave |
 
 ---
 
@@ -545,6 +546,16 @@
 - [x] **`wave16Events.ts`** — tier-2 sources with full STAR + `{approach}` grounding weave
 - [x] **`starProsePatch`** — `TASK_BEAT_BY_KIND` templates without `Objective:` prefix
 - [x] **Base catalog** — `gen_supply_risk`, `gen_combat_tiger_lite` Task prose aligned
+
+---
+
+## Done — Wave 36 (Situation cadence polish)
+
+- [x] **`validateSituationCadence`** — trailing `{weather}` suffix + bulk `{approach} At {place},` opener lint in `groundingProse.ts`
+- [x] **`situationCadenceInventory.test.ts`** — hard-fail zero violations on `GENERIC_POOL` + tier-2 IDs
+- [x] **Curated patches** — inline Situation ¶1 in `starTravelSupplyProsePatch`, `starCombatAnchorsProsePatch`, `starPeopleProsePatch`
+- [x] **Wave pool sources** — Situation ¶1 inline weave in `wave13Events`, `wave16Events`, `wave18Events`, `wave19Events`
+- [x] **`weaveSituationParagraph`** — runtime inline weave when curated prose still fails cadence lint
 
 ---
 

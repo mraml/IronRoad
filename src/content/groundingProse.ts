@@ -16,6 +16,13 @@ export const GROUNDING_TOKEN =
 /** Wave 32 mechanical suffix — banned in Wave 33. */
 export const MECHANICAL_GROUNDING_SUFFIX = /\{weather\} — \{light\} at \{place\}\.\s*$/;
 
+/** Wave 36 — trailing token dump after em dash (bulk weave cadence). */
+export const TRAILING_GROUNDING_SUFFIX =
+  / — \{weather\}(?: under \{light\} at \{place\}|, \{light\} at \{place\}|, \{light\})?\.\s*$/;
+
+/** Wave 36 — identical bulk opener on every curated beat. */
+export const BULK_APPROACH_OPENER = /^\{approach\} At \{place\},/;
+
 const GROUNDING_TOKEN_KINDS = [
   "place",
   "placeName",
@@ -49,19 +56,28 @@ const TRAVEL_OPENERS = [
 ] as const;
 
 const SUPPLY_OPENERS = [
-  "{approach} At {place}, {weather} — {light}, and {crowd}.",
-  "At {place} in the {timeOfDay}, {weather} hangs over the halt — {light}.",
+  "{approach} {weather} hangs over {place} — {light}, and {crowd}.",
+  "At {place} in the {timeOfDay}, {weather} — {light}.",
   "{approach} Supply stop at {place}; {weather}, {temp}.",
 ] as const;
 
 const COMBAT_OPENERS = [
-  "{approach} Contact geometry at {place} — {weather}, {light}.",
+  "{approach} {weather} over {place} — contact geometry under {light}.",
   "At {place} in the {timeOfDay}, {weather} — {light} on the lane.",
   "{approach} {light} on {place}; {weather} and brass in the same breath.",
 ] as const;
 
+const INLINE_WEAVES = [
+  (body: string) => `{approach} {weather} over {place} — ${body} under {light}.`,
+  (body: string) => `{approach} ${body} in {light} — {weather} holds over {place}.`,
+  (body: string) => `{approach} ${body} — {weather} catches {place} in {light}.`,
+  (body: string) => `At {place}, {weather} — ${body}; {light} in the {timeOfDay}.`,
+  (body: string) => `{approach} {crowd} at {place} — ${body} under {light}.`,
+  (body: string) => `{approach} ${body} under {weather} — {light} on {place}.`,
+] as const;
+
 const PEOPLE_OPENERS = [
-  "{approach} At {place}, {crowd} — {light} in the {timeOfDay}.",
+  "{approach} {crowd} at {place} — {light} in the {timeOfDay}.",
   "{approach} {weather} — {light} at {place}; the crew feels watched.",
   "At {place}, {weather}; {light} and {crowd}.",
 ] as const;
@@ -83,8 +99,41 @@ export function isMechanicalGroundingSuffix(situation: string): boolean {
   return MECHANICAL_GROUNDING_SUFFIX.test(situation.trim());
 }
 
+export function isTrailingGroundingSuffix(situation: string): boolean {
+  return TRAILING_GROUNDING_SUFFIX.test(situation.trim());
+}
+
+export function isBulkApproachOpener(situation: string): boolean {
+  return BULK_APPROACH_OPENER.test(situation.trim());
+}
+
+export function passesSituationCadence(situation: string): boolean {
+  const trimmed = situation.trim();
+  if (isMechanicalGroundingSuffix(trimmed)) return false;
+  if (isTrailingGroundingSuffix(trimmed)) return false;
+  if (isBulkApproachOpener(trimmed)) return false;
+  return true;
+}
+
 export function stripMechanicalGroundingSuffix(situation: string): string {
   return situation.replace(MECHANICAL_GROUNDING_SUFFIX, "").trim();
+}
+
+export function stripTrailingGroundingSuffix(situation: string): string {
+  return situation.replace(TRAILING_GROUNDING_SUFFIX, "").trim();
+}
+
+function extractSituationBody(situation: string): string {
+  let body = stripMechanicalGroundingSuffix(situation.trim());
+  body = stripTrailingGroundingSuffix(body);
+  body = body.replace(BULK_APPROACH_OPENER, "");
+  body = body.replace(/^\{approach\} /, "");
+  return body.trim();
+}
+
+function inlineWeaveSituation(body: string, catalogId: string): string {
+  const weave = INLINE_WEAVES[stableIndex(catalogId, INLINE_WEAVES.length)]!;
+  return weave(body);
 }
 
 export function countDistinctGroundingTokens(text: string): number {
@@ -151,13 +200,17 @@ export function weaveSituationParagraph(
   catalogId: string,
   kind: EventKind,
 ): string {
-  const body = stripMechanicalGroundingSuffix(situation.trim());
-  if (hasNaturalGrounding(body)) return body;
+  const trimmed = situation.trim();
+  if (passesSituationCadence(trimmed) && hasNaturalGrounding(trimmed)) return trimmed;
+
+  const body = extractSituationBody(trimmed);
+  if (body) {
+    const inline = inlineWeaveSituation(body, catalogId);
+    if (passesSituationCadence(inline) && hasNaturalGrounding(inline)) return inline;
+  }
 
   const opener = pickOpener(catalogId, kind);
   if (!body) return opener;
-
-  if (hasGroundingToken(body) && hasApproachToken(body)) return body;
 
   return `${opener} ${lowercaseLead(body)}`.trim();
 }
@@ -229,6 +282,37 @@ export function inventoryPoolGroundingIssues(
     if (!ev) continue;
     const naturalErr = validateNaturalGrounding(ev);
     if (naturalErr) issues.push(naturalErr);
+  }
+  return issues;
+}
+
+export function validateSituationCadence(ev: RuntimeEvent): string | null {
+  if (ev.proseExempt) return null;
+  if (SKIP_GROUNDING_KINDS.has(ev.kind)) return null;
+  if (!POOL_GROUNDING_KINDS.includes(ev.kind)) {
+    if (!ev.id.startsWith("social_") && !ev.id.startsWith("foot_")) return null;
+  }
+
+  const situation = situationParagraph(ev.narrative);
+  if (isTrailingGroundingSuffix(situation)) {
+    return `${ev.id}: Situation uses trailing grounding suffix`;
+  }
+  if (isBulkApproachOpener(situation)) {
+    return `${ev.id}: Situation uses bulk approach opener`;
+  }
+  return null;
+}
+
+export function inventorySituationCadenceIssues(
+  catalog: Record<string, RuntimeEvent>,
+  poolIds: readonly string[],
+): string[] {
+  const issues: string[] = [];
+  for (const id of poolIds) {
+    const ev = catalog[id];
+    if (!ev) continue;
+    const err = validateSituationCadence(ev);
+    if (err) issues.push(err);
   }
   return issues;
 }

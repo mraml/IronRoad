@@ -87,7 +87,13 @@ export function narrativeVars(
 }
 
 export function substituteTemplate(text: string, vars: Record<string, string>): string {
-  return text.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`);
+  let out = text;
+  for (let pass = 0; pass < 8; pass++) {
+    const next = out.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? `{${k}}`);
+    if (next === out) return out;
+    out = next;
+  }
+  return out;
 }
 
 function formatChoice(ch: EventChoice, vars: Record<string, string>): EventChoice {

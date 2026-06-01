@@ -760,11 +760,14 @@ Iron Road is **text-forward**. Prose is authored in **STAR** order (Situation �
 
 **Situation ¶1 weaving rules (Wave 33):**
 
-| Do                                                                                                 | Don't                                                          |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Open with `{approach}` or a scene beat anchored on `{place}`                                       | Append `{weather} — {light} at {place}.` as a trailing clause  |
-| Use 1–2 grounding tokens per beat; lighter `{timeOfDay}` callbacks on later events in the same day | Repeat the full weather block every encounter after area entry |
-| Keep Task ¶2 on `{objective}` / stakes pressure                                                    | Move objective into Situation as `Objective:` boilerplate      |
+| Do                                                                                                 | Don't                                                                                      |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Open with `{approach}` or a scene beat anchored on `{place}`                                       | Append `{weather} — {light} at {place}.` as a trailing clause                              |
+| Embed `{weather}` / `{light}` / `{place}` inline in the scene sentence                             | End Situation ¶1 with ` — {weather}, {light}.` or ` — {weather} under {light} at {place}.` |
+| Use 1–2 grounding tokens per beat; lighter `{timeOfDay}` callbacks on later events in the same day | Repeat the full weather block every encounter after area entry                             |
+| Keep Task ¶2 on `{objective}` / stakes pressure                                                    | Bulk opener `{approach} At {place}, {scene}.` on every pool draw                           |
+
+**Situation cadence (Wave 36):** Pool Situation ¶1 must pass `validateSituationCadence` — no trailing `{weather}` dumps and no bulk `{approach} At {place},` openers. Curated maps and wave pool sources were hand-rewoven inline; `situationCadenceInventory.test.ts` hard-fails regressions on `GENERIC_POOL` + tier-2 IDs. Prose-only at catalog load — no `SAVE_VERSION` bump.
 
 **Area entry (Wave 34):** Sector-entry slide shares the day's `{approach}` from the location profile. `{briefer}` speaks a sharp sector order via `brieferLine` (no second physical intro — framing slide already introduced the officer). First pool event of the day uses a lighter continuation opener, not the full approach paragraph.
 
