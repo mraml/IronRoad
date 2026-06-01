@@ -302,7 +302,7 @@ export const WAVE12_EVENTS: Record<string, RuntimeEvent> = {
     kind: "human_moment",
     atmosphere: "A horse screams the way machines cannot — raw and offended by pain.",
     narrative:
-      "A draft horse in the ditch, flank opened by shrapnel. It tries to stand and cannot.\n\nThe faithful one goes quiet. The pragmatist already knows the answer.",
+      "A draft horse in the ditch, flank opened by shrapnel. It tries to stand and cannot.\n\nOne man goes quiet. Another already knows what has to be done.",
     choices: [
       {
         id: "end_it",
@@ -869,7 +869,7 @@ export const WAVE12_EVENTS: Record<string, RuntimeEvent> = {
     kind: "rest",
     atmosphere: "Crosses made from supply crates. Names in pencil.",
     narrative:
-      "A roadside grave detail — not yours, not officially. Someone from another unit marking yesterday.\n\nThe faithful one wants to help. The cynic wants to keep driving.",
+      "A roadside grave detail — not yours, not officially. Someone from another unit marking yesterday.\n\nPart of the crew wants to stop and help. The column doesn't wait.",
     choices: [
       {
         id: "help",

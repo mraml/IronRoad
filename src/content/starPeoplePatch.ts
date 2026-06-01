@@ -102,7 +102,7 @@ const KIND_PRESENCE: Record<EventKind, readonly string[]> = {
   human_moment: [
     "Someone in the crew has gone quiet in the way that means memory, not fatigue — shoulders slack, eyes on a middle distance the war owns.",
     "The men are close enough to smell each other's sweat and coffee. Nobody is performing bravery; they are just still alive together.",
-    "A small human pause sits in the column like a stone in a boot — wrong, necessary, impossible to ignore once you notice it.",
+    "The column stops moving for a moment nobody scheduled. Nobody explains it either.",
   ],
   npc_conversation: [
     "A stranger steps into your orbit with the careful posture of someone who has learned which uniforms take prisoners and which take excuses.",

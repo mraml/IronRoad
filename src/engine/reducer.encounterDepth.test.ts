@@ -92,6 +92,31 @@ describe("encounter depth flow", () => {
     expect(ev.choices[0]?.reactionBeat).toContain("Jerry");
   });
 
+  it("pool human_moment skips stance picker and reaches choose step directly", () => {
+    const ev = EVENT_CATALOG.gen_human_dog_tags!;
+    expect(usesTacticalEncounter(ev)).toBe(false);
+    expect(ev.choices[0]?.followUpChoices?.length).toBeGreaterThanOrEqual(2);
+
+    let s = createNewCampaign({ difficulty: "green", seed: "human-no-stance" });
+    s = {
+      ...s,
+      meta: { t: "play", sub: { t: "event", day: 0, eventIndex: 0, step: "narrative" } },
+      missions: s.missions.map((m, mi) =>
+        mi === 0
+          ? { ...m, days: m.days.map((d, di) => (di === 0 ? { ...d, events: [ev] } : d)) }
+          : m,
+      ),
+    };
+
+    s = reduceGame(s, { type: "EVENT_CONTINUE" });
+    if (s.meta.t !== "play" || s.meta.sub.t !== "event") return;
+    expect(s.meta.sub.step).toBe("choose");
+
+    const choices = choicesForEncounterStep(s, ev);
+    expect(choices[0]?.id).not.toMatch(/^stance_/);
+    expect(choices.some((c) => c.id === "return" || c.id === "keep" || c.id === "leave")).toBe(true);
+  });
+
   it("authored Wave 19 rocket barrage uses tactical stance flow", () => {
     const ev = EVENT_CATALOG.gen_combat_rocket_barrage!;
 

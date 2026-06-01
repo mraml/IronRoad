@@ -627,7 +627,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
     kind: "human_moment",
     atmosphere: "Metal on twine. Names that outlived the men.",
     narrative:
-      "{approach} {crowd} at {place} — dog tags on a fence post — collection or memorial, you can't tell under {light}.\n\nThe faithful one reaches. The cynic looks away.",
+      "{approach} dog tags on a fence post at {place} — collection or memorial, you cannot tell under {light}.\n\nOne man reaches for them. Another won't look.",
     choices: [
       {
         id: "return",
@@ -1295,7 +1295,7 @@ export const WAVE13_EVENTS: Record<string, RuntimeEvent> = {
       },
       {
         id: "pass",
-        label: "Pass to infantry — faithful one.",
+        label: "Pass to infantry — loader.",
         role: "loader",
         outcomeText: "Infantry gets them. You get a nod that counts.",
         effects: [{ op: "mod_all_constitution", delta: 4 }],

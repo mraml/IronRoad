@@ -10,6 +10,7 @@ import { DEPTH_REQUIRED_KINDS, TACTICAL_COMBAT_KINDS } from "./encounterFlow";
 
 export function usesTacticalEncounter(ev: RuntimeEvent): boolean {
   if (ev.kind === "briefing" || ev.kind === "rest" || ev.kind === "debrief") return false;
+  if (ev.kind === "human_moment" || ev.kind === "npc_conversation") return false;
   return DEPTH_REQUIRED_KINDS.includes(ev.kind);
 }
 
@@ -70,12 +71,7 @@ export function stanceDiceMod(
     case "hold":
       return { label: "Hold back", value: 1 };
     case "clever":
-      if (
-        ev.kind === "travel" ||
-        ev.kind === "supply" ||
-        ev.kind === "human_moment" ||
-        ev.kind === "npc_conversation"
-      ) {
+      if (ev.kind === "travel" || ev.kind === "supply") {
         return { label: "Clever read", value: 1 };
       }
       return null;
